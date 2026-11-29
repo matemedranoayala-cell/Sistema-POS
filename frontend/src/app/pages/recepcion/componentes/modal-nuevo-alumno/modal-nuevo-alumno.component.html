@@ -1,5 +1,5 @@
 <div class="fondo-modal" (click)="cerrarModal()">
-  <div class="tarjeta-modal" (click)="$event.stopPropagation()">
+  <div class="tarjeta-modal" (click)="$event.stopPropagation()" style="width: 95%; max-width: 660px; overflow-x: hidden;">
 
     <div class="cabecera-modal">
       <h2>Registro de Nuevo Alumno</h2>
@@ -11,30 +11,57 @@
     </div>
 
     <div class="cuerpo-modal">
-      <div class="fila-doble">
-        <div class="grupo-select">
+      <div class="fila-doble" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div class="grupo-select" style="min-width: 0;">
           <label>Nombres</label>
-          <input type="text" [(ngModel)]="alumno.nombres" placeholder="Ej: Juan" class="select-base" style="width: 100%; box-sizing: border-box;">
+          <input
+            type="text"
+            [ngModel]="alumno.nombres"
+            (input)="filtrarSoloLetras($event, 'nombres')"
+            placeholder="Ej: Juan"
+            class="select-base"
+            style="width: 100%; box-sizing: border-box;">
         </div>
-        <div class="grupo-select">
+        <div class="grupo-select" style="min-width: 0;">
           <label>Apellidos</label>
-          <input type="text" [(ngModel)]="alumno.apellidos" placeholder="Ej: Perez" class="select-base" style="width: 100%; box-sizing: border-box;">
+          <input
+            type="text"
+            [ngModel]="alumno.apellidos"
+            (input)="filtrarSoloLetras($event, 'apellidos')"
+            placeholder="Ej: Perez"
+            class="select-base"
+            style="width: 100%; box-sizing: border-box;">
         </div>
       </div>
 
-      <div class="fila-doble" style="margin-top: 1rem;">
-        <div class="grupo-select">
+      <div class="fila-doble" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+        <div class="grupo-select" style="min-width: 0;">
           <label>CI</label>
-          <input type="text" [(ngModel)]="alumno.dni" placeholder="Numero de carnet" class="select-base" style="width: 100%; box-sizing: border-box;">
+          <input
+            type="text"
+            inputmode="numeric"
+            [ngModel]="alumno.dni"
+            (input)="filtrarSoloNumerosCI($event)"
+            placeholder="Solo números"
+            class="select-base"
+            style="width: 100%; box-sizing: border-box;">
         </div>
-        <div class="grupo-select">
-          <label>Telefono</label>
-          <input type="text" [(ngModel)]="alumno.telefono" placeholder="Celular" class="select-base" style="width: 100%; box-sizing: border-box;">
+        <div class="grupo-select" style="min-width: 0;">
+          <label>Teléfono</label>
+          <input
+            type="text"
+            inputmode="numeric"
+            maxlength="8"
+            [ngModel]="alumno.telefono"
+            (input)="filtrarTelefonoBolivia($event)"
+            placeholder="Ej: 71234567"
+            class="select-base"
+            style="width: 100%; box-sizing: border-box;">
         </div>
       </div>
 
       <div class="grupo-select" style="margin-top: 1rem;">
-        <label>Correo Electronico</label>
+        <label>Correo Electrónico</label>
         <input type="email" [(ngModel)]="alumno.email" placeholder="ejemplo@correo.com" class="select-base" style="width: 100%; box-sizing: border-box;">
       </div>
 
@@ -47,35 +74,45 @@
         </label>
 
         <div class="carrusel-competidor" [class.abierto]="alumno.esCompetidor" *ngIf="alumno.esCompetidor">
-          <div class="fila-doble" style="margin-top: 0.75rem;">
-            <div class="grupo-select">
+          <div class="fila-doble" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.75rem;">
+            <div class="grupo-select" style="min-width: 0;">
               <label>Academia de Origen</label>
               <input type="text" [(ngModel)]="alumno.academiaOrigen" placeholder="Ej: Kombat (Local)" class="select-base" style="width: 100%; box-sizing: border-box;">
             </div>
-            <div class="grupo-select">
-              <label>Asociacion (Opcional)</label>
+            <div class="grupo-select" style="min-width: 0;">
+              <label>Asociación (Opcional)</label>
               <input type="text" [(ngModel)]="alumno.asociacion" placeholder="Ej: WAKO, JJBDP" class="select-base" style="width: 100%; box-sizing: border-box;">
             </div>
           </div>
         </div>
 
-        <div class="fila-doble" style="margin-top: 1rem;">
-          <div class="grupo-select">
+        <div class="fila-doble" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+          <div class="grupo-select" style="min-width: 0;">
             <label>Disciplina Base</label>
-            <select [(ngModel)]="alumno.disciplina" class="select-base">
+            <select [(ngModel)]="alumno.disciplina" class="select-base" style="width: 100%; max-width: 100%; box-sizing: border-box;">
               <option value="" disabled selected>Seleccionar...</option>
-              <option value="MMA">MMA</option>
               <option value="Kickboxing">Kickboxing</option>
               <option value="Jiu Jitsu">Brazilian Jiu Jitsu</option>
               <option value="Boxeo">Boxeo</option>
+              <option value="MMA">MMA</option>
+              <option value="Grappling">Grappling (Fundamentals / Avanzado)</option>
+              <option value="Boxeo Teens">Boxeo Teens (10-16 años)</option>
+              <option value="Wrestling">Wrestling</option>
+              <option value="Open Mat">Open Mat</option>
+              <option value="Kids MMA">Niños/Kids - MMA (4-8 años)</option>
+              <option value="Kids Jiu Jitsu">Niños/Kids - Jiu Jitsu (9-12 años)</option>
+              <option value="Kids Kickboxing">Niños/Kids - Kickboxing (9-12 años)</option>
             </select>
           </div>
-          <div class="grupo-select">
+          <div class="grupo-select" style="min-width: 0;">
             <label>Plan Elegido</label>
-            <select [(ngModel)]="alumno.plan" class="select-base">
+            <select [(ngModel)]="alumno.plan" class="select-base" style="width: 100%; max-width: 100%; box-sizing: border-box;">
               <option value="" disabled selected>Seleccionar...</option>
-              <option value="1">Plan Basico (Bs 250)</option>
-              <option value="2">Plan Ilimitado (Bs 350)</option>
+              <option value="1">2 veces x semana - 8 clases (Bs. 240)</option>
+              <option value="2">3 veces x semana - 12 clases (Bs. 280)</option>
+              <option value="3">4 veces x semana - 16 clases (Bs. 330)</option>
+              <option value="4">Todos los horarios - Ilimitado (Bs. 400)</option>
+              <option value="5">Clase Suelta - 1 clase (Bs. 50)</option>
             </select>
           </div>
         </div>

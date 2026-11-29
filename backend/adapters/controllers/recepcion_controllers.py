@@ -11,13 +11,17 @@ from infrastructure.django_apps.core_db.models import (
 )
 
 CLASES_POR_PLAN = {1: 8, 2: 12, 3: 16, 4: 999, 5: 1, 6: 999}
+PRECIOS_POR_PLAN = {1: 240, 2: 280, 3: 330, 4: 400, 5: 50, 6: 400}
+
 
 class AlumnoController(BaseCleanController):
     model = Alumno
 
     def post(self, request):
         datos = request.data.copy() if hasattr(request.data, 'copy') else dict(request.data)
-        plan_id_val = int(datos.get('plan_id')) if datos.get('plan_id') and str(datos.get('plan_id')).isdigit() else 1
+        plan_raw = datos.get('plan_id') or datos.get('plan')
+        plan_id_val = int(plan_raw) if plan_raw and str(plan_raw).isdigit() else 1
+        datos['plan_id'] = plan_id_val
         datos['clases_restantes'] = CLASES_POR_PLAN.get(plan_id_val, 8)
         request._full_data = datos
 
@@ -27,7 +31,17 @@ class AlumnoController(BaseCleanController):
                 alumno_id=res.data['id'],
                 estado_acceso='Permitido'
             )
+            nom = f"{datos.get('nombre') or datos.get('nombres') or ''} {datos.get('apellidos') or ''}".strip()
+            Venta.objects.create(
+                total=PRECIOS_POR_PLAN.get(plan_id_val, 240),
+                metodo_pago=datos.get('metodo_pago', 'Efectivo'),
+                cliente_nombre=nom,
+                cliente_telefono=str(datos.get('telefono', '') or ''),
+                rol_cliente='Inscripción',
+                vendedor=str(datos.get('usuario', 'recepcion') or 'recepcion')
+            )
         return res
+
 
 class PagoController(BaseCleanController):
     model = Pago
@@ -36,7 +50,7 @@ class PagoController(BaseCleanController):
         aid = request.data.get('alumno') or request.data.get('alumno_id')
         dni = str(request.data.get('dni', '')).strip()
         plan_id = request.data.get('plan_id')
-        monto = float(request.data.get('monto', 250))
+        monto = float(request.data.get('monto', 240))
         metodo = request.data.get('metodo_pago', 'Efectivo')
         venc = request.data.get('proximo_vencimiento')
         usr = request.data.get('usuario', 'recepcion')
@@ -69,9 +83,16 @@ class PagoController(BaseCleanController):
             proximo_vencimiento=venc
         )
 
-        Venta.objects.create(total=monto, metodo_pago=metodo)
-
         nom = f"{alumno_obj.nombre} {alumno_obj.apellidos or ''}".strip()
+        Venta.objects.create(
+            total=monto,
+            metodo_pago=metodo,
+            cliente_nombre=nom,
+            cliente_telefono=alumno_obj.telefono or '',
+            rol_cliente='Renovación',
+            vendedor=usr
+        )
+
         Bitacora.objects.create(
             usuario=usr,
             operacion='Renovacion Membresia (RECEPCION)',
@@ -85,6 +106,7 @@ class PagoController(BaseCleanController):
             self.serializar(nuevo_pago),
             status=status.HTTP_201_CREATED
         )
+
 
 class AsistenciaController(BaseCleanController):
     model = Asistencia
@@ -120,9 +142,12 @@ class AsistenciaController(BaseCleanController):
                     or Alumno.objects.filter(dni__icontains=dni).first()
             )
         if not alumno_obj and nombre:
-            alumno_obj = Alumno.objects.filter(
-                Q(nombre__icontains=nombre) | Q(apellidos__icontains=nombre)
-            ).first()
+            qs_nom = Alumno.objects.all()
+            for parte in nombre.split():
+                qs_nom = qs_nom.filter(
+                    Q(nombre__icontains=parte) | Q(apellidos__icontains=parte)
+                )
+            alumno_obj = qs_nom.first()
 
         if not alumno_obj:
             return Response(
@@ -130,12 +155,19 @@ class AsistenciaController(BaseCleanController):
                 status=status.HTTP_404_NOT_FOUND
             )
 
-        if alumno_obj.clases_restantes > 0:
+        if alumno_obj.plan_id == 4:
+            est = 'Permitido'
+        elif alumno_obj.clases_restantes > 0:
             est = 'Permitido'
             alumno_obj.clases_restantes -= 1
+            if alumno_obj.clases_restantes == 0:
+                alumno_obj.estado = 'Vencido'
             alumno_obj.save()
         else:
-            est = 'Denegado - Sin clases'
+            est = 'Denegado'
+            if alumno_obj.estado != 'Vencido':
+                alumno_obj.estado = 'Vencido'
+                alumno_obj.save()
 
         nuevo = Asistencia.objects.create(
             alumno_id=alumno_obj.id,

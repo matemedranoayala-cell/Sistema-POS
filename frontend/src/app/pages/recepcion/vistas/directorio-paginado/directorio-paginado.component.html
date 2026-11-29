@@ -1,73 +1,97 @@
-<div
-  (click)="volver.emit()"
-  style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.65); display: flex; align-items: center; justify-content: center; z-index: 9999;">
+<div style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 20px;">
+  <div style="background: #ffffff; width: 100%; max-width: 980px; border-radius: 16px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
 
-  <div
-    (click)="$event.stopPropagation()"
-    style="width: 920px; max-width: 95vw; background: #ffffff; border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
-
-    <div style="padding: 20px 28px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; background: #f8fafc;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #e5e7eb; padding-bottom: 14px;">
       <div>
-        <h3 style="margin: 0 0 4px 0; font-size: 1.3rem; color: #0f172a; font-weight: 700;">Directorio Total de Atletas ({{ atletas.length }})</h3>
-        <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Base de datos general de miembros e inscripciones.</p>
+        <h2 style="margin: 0; font-size: 20px; color: #111827;">Directorio Total de Atletas</h2>
+        <p style="margin: 4px 0 0; font-size: 13px; color: #6b7280;">Total registrados: {{ atletas.length }}</p>
       </div>
-      <button
-        type="button"
-        (click)="volver.emit()"
-        style="background: transparent; border: none; color: #64748b; cursor: pointer; padding: 4px; display: flex; align-items: center;">
-        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="22" height="22">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
+      <button type="button" (click)="volver.emit()"
+              style="background: #111827; color: #ffffff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600;">
+        Volver al Panel
       </button>
     </div>
 
-    <div style="padding: 24px 28px;">
-      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px;">
-        <div
-          *ngFor="let atleta of atletasPaginados"
-          style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; background: #ffffff; display: flex; flex-direction: column; gap: 10px;">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <h4 style="margin: 0; font-size: 1rem; color: #0f172a; font-weight: 700;">{{ atleta.nombre }}</h4>
-            <span
-              [ngStyle]="{
-                'background': atleta.estado === 'Activo' ? '#dbeafe' : '#fee2e2',
-                'color': atleta.estado === 'Activo' ? '#1d4ed8' : '#dc2626'
-              }"
-              style="font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 6px;">
-              {{ atleta.estado }}
-            </span>
-          </div>
-          <div style="font-size: 0.85rem; color: #64748b;">
-            CI: <strong style="color: #334155;">{{ atleta.ci }}</strong> | Plan: <strong style="color: #334155;">{{ atleta.plan }}</strong>
-          </div>
-          <div style="background: #f1f5f9; color: #334155; padding: 8px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; display: flex; justify-content: space-between; align-items: center;">
-            <span style="display: inline-flex; align-items: center; gap: 6px;">
-              <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="16" height="16">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              Inscripción: {{ atleta.vencimiento }}
-            </span>
-            <span>{{ atleta.academia }}</span>
-          </div>
+    <div *ngIf="atletasPaginados.length === 0" style="text-align: center; padding: 32px; color: #6b7280;">
+      No hay atletas registrados.
+    </div>
+
+    <div *ngFor="let atleta of atletasPaginados"
+         style="display: flex; justify-content: space-between; align-items: center; padding: 14px 12px; border-bottom: 1px solid #f3f4f6; gap: 12px;">
+      <div>
+        <div style="font-weight: 700; color: #111827; font-size: 15px;">{{ atleta.nombre }}</div>
+        <div style="font-size: 13px; color: #6b7280; margin-top: 2px;">
+          CI: {{ atleta.ci }} | {{ atleta.plan }} |
+          <strong [style.color]="atleta.clasesRestantes <= 2 ? '#dc2626' : '#059669'">
+            {{ atleta.planId === 4 ? 'Ilimitado' : atleta.clasesRestantes + ' clases' }}
+          </strong>
         </div>
       </div>
 
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span [style.background]="atleta.clasesRestantes <= 0 ? '#fee2e2' : '#dcfce7'"
+              [style.color]="atleta.clasesRestantes <= 0 ? '#b91c1c' : '#166534'"
+              style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;">
+          {{ atleta.clasesRestantes <= 0 ? 'Vencido' : atleta.estado }}
+        </span>
+
+        <button type="button" (click)="verDetalle(atleta)"
+                style="background: #2563eb; color: #ffffff; border: none; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">
+          Ver
+        </button>
+      </div>
+    </div>
+
+    <div style="margin-top: 16px;">
       <app-paginacion
-        [paginaActual]="paginaActual"
         [totalItems]="atletas.length"
         [itemsPorPagina]="itemsPorPagina"
+        [paginaActual]="paginaActual"
         (cambioPagina)="actualizarPaginacion($event)">
       </app-paginacion>
     </div>
+  </div>
+</div>
 
-    <div style="padding: 14px 28px; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; background: #f8fafc;">
-      <button
-        type="button"
-        (click)="volver.emit()"
-        style="background: #0f172a; color: #ffffff; border: none; padding: 10px 22px; border-radius: 8px; font-weight: 600; cursor: pointer;">
-        Cerrar
-      </button>
+<div *ngIf="atletaSeleccionado"
+     (click)="cerrarDetalle()"
+     style="position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 9500; display: flex; align-items: center; justify-content: center; padding: 16px;">
+  <div (click)="$event.stopPropagation()"
+       style="background: #ffffff; width: 100%; max-width: 480px; border-radius: 14px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.25);">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; margin-bottom: 16px;">
+      <h3 style="margin: 0; color: #111827; font-size: 18px;">Perfil del Atleta</h3>
+      <button type="button" (click)="cerrarDetalle()"
+              style="background: transparent; border: none; font-size: 20px; cursor: pointer; color: #6b7280;">✕</button>
     </div>
 
+    <div style="display: grid; gap: 10px; font-size: 14px; color: #374151; margin-bottom: 20px;">
+      <div><strong>Nombre:</strong> {{ atletaSeleccionado.nombre }}</div>
+      <div><strong>CI:</strong> {{ atletaSeleccionado.ci }}</div>
+      <div><strong>Teléfono:</strong> {{ atletaSeleccionado.telefono || 'Sin registrar' }}</div>
+      <div><strong>Correo:</strong> {{ atletaSeleccionado.email }}</div>
+      <div><strong>Disciplina:</strong> {{ atletaSeleccionado.disciplina }}</div>
+      <div><strong>Plan actual:</strong> {{ atletaSeleccionado.plan }}</div>
+      <div>
+        <strong>Clases restantes:</strong>
+        <span [style.color]="atletaSeleccionado.clasesRestantes <= 2 ? '#dc2626' : '#059669'" style="font-weight: 700;">
+          {{ atletaSeleccionado.planId === 4 ? 'Ilimitado' : atletaSeleccionado.clasesRestantes }}
+        </span>
+      </div>
+      <div><strong>Vencimiento:</strong> {{ atletaSeleccionado.vencimiento }}</div>
+      <div><strong>Academia:</strong> {{ atletaSeleccionado.academia }}</div>
+    </div>
+
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end;">
+      <button type="button" (click)="enviarWhatsApp(atletaSeleccionado)"
+              style="background: #22c55e; color: #ffffff; border: none; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">
+        📲 WhatsApp Web (QR)
+      </button>
+
+      <button type="button" (click)="abrirRenovacion(atletaSeleccionado)"
+              style="background: #111827; color: #ffffff; border: none; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">
+        Renovar Alumno
+      </button>
+    </div>
   </div>
 </div>

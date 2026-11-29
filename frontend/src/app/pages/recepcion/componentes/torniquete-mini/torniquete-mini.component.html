@@ -8,7 +8,7 @@
             [style.color]="criterioFiltro === 'dni' ? '#ffffff' : '#374151'"
             [style.border]="criterioFiltro === 'dni' ? '2px solid #111827' : '1px solid #d1d5db'"
             style="padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;">
-      Filtrar por DNI
+      Filtrar por CI
     </button>
 
     <button type="button"
@@ -75,14 +75,17 @@
       <h4 style="margin: 0 0 4px 0; font-size: 15px; color: #111827; font-weight: 700;">{{ ingreso.nombre }}</h4>
       <p style="margin: 0; font-size: 13px; color: #6b7280;">
         CI: {{ ingreso.dni }} | Plan ID: {{ ingreso.plan }}
-        <strong *ngIf="ingreso.clases_restantes <= 2" style="color: #ef4444; margin-left: 8px;">
+        <strong *ngIf="ingreso.clases_restantes <= 0" style="color: #dc2626; margin-left: 8px;">
+          (Membresía finalizada: 0 clases)
+        </strong>
+        <strong *ngIf="ingreso.clases_restantes > 0 && ingreso.clases_restantes <= 2" style="color: #ef4444; margin-left: 8px;">
           (Suscripción por agotarse: {{ ingreso.clases_restantes }} clases)
         </strong>
       </p>
     </div>
 
     <div style="display: flex; align-items: center; gap: 12px; margin-right: 16px;">
-      <span style="color: #6b7280; font-size: 14px;">{{ ingreso.academia }} (Local)</span>
+      <span style="color: #6b7280; font-size: 14px;">{{ ingreso.academia || 'Kombat (Local)' }}</span>
     </div>
 
     <div style="display: flex; align-items: center; gap: 12px;">
@@ -95,12 +98,57 @@
               *ngIf="ingreso.clases_restantes <= 2"
               (click)="enviarRecordatorioRenovacion(ingreso)"
               style="background: #22c55e; color: #ffffff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px;">
-        📲 Avisar WhatsApp
+         Avisar WhatsApp
       </button>
 
       <button type="button"
+              (click)="verPerfil(ingreso)"
               style="background: white; border: 1px solid #d1d5db; padding: 6px 12px; border-radius: 6px; font-size: 13px; cursor: pointer; color: #374151;">
         Ver Perfil
+      </button>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="perfilSeleccionado"
+     (click)="cerrarPerfil()"
+     style="position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 9500; display: flex; align-items: center; justify-content: center; padding: 16px;">
+  <div (click)="$event.stopPropagation()"
+       style="background: #ffffff; width: 100%; max-width: 480px; border-radius: 14px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.25);">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; margin-bottom: 16px;">
+      <h3 style="margin: 0; color: #111827; font-size: 18px;">Perfil del Atleta</h3>
+      <button type="button" (click)="cerrarPerfil()"
+              style="background: transparent; border: none; font-size: 20px; cursor: pointer; color: #6b7280;">✕</button>
+    </div>
+
+    <div style="display: grid; gap: 10px; font-size: 14px; color: #374151; margin-bottom: 20px;">
+      <div><strong>Nombre:</strong> {{ perfilSeleccionado.nombre }}</div>
+      <div><strong>CI:</strong> {{ perfilSeleccionado.dni }}</div>
+      <div><strong>Teléfono:</strong> {{ perfilSeleccionado.telefono || 'Sin registrar' }}</div>
+      <div><strong>Correo:</strong> {{ perfilSeleccionado.email }}</div>
+      <div><strong>Disciplina:</strong> {{ perfilSeleccionado.disciplina }}</div>
+      <div><strong>Plan actual:</strong> {{ perfilSeleccionado.planNombre }}</div>
+      <div>
+        <strong>Clases restantes:</strong>
+        <span [style.color]="perfilSeleccionado.clases_restantes <= 2 ? '#dc2626' : '#059669'" style="font-weight: 700;">
+          {{ perfilSeleccionado.planId === 4 ? 'Ilimitado' : perfilSeleccionado.clases_restantes }}
+        </span>
+      </div>
+      <div><strong>Vencimiento:</strong> {{ perfilSeleccionado.vencimiento }}</div>
+      <div><strong>Academia:</strong> {{ perfilSeleccionado.academia }}</div>
+      <div><strong>Último acceso:</strong> {{ perfilSeleccionado.estado }}</div>
+    </div>
+
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end;">
+      <button type="button" (click)="enviarRecordatorioRenovacion(perfilSeleccionado)"
+              style="background: #22c55e; color: #ffffff; border: none; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">
+         WhatsApp Web (QR)
+      </button>
+
+      <button type="button" (click)="abrirRenovacionDesdePerfil()"
+              style="background: #111827; color: #ffffff; border: none; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">
+        Renovar Alumno
       </button>
     </div>
   </div>

@@ -1,5 +1,5 @@
 <div class="fondo-modal" (click)="cerrar.emit()">
-  <div class="tarjeta-modal" (click)="$event.stopPropagation()" style="max-width: 500px;">
+  <div class="tarjeta-modal" (click)="$event.stopPropagation()" style="width: 95%; max-width: 680px; overflow: hidden;">
 
     <div class="cabecera-modal">
       <h2>Renovar Membresía</h2>
@@ -14,11 +14,12 @@
       </button>
     </div>
 
-    <div class="cuerpo-modal">
+    <div class="cuerpo-modal" style="overflow: visible;">
       <div class="grupo-select" style="margin-bottom: 1rem; position: relative;">
         <label>Buscar Alumno (CI)</label>
         <input
           type="text"
+          inputmode="numeric"
           [(ngModel)]="datosRenovacion.dni"
           (ngModelChange)="alEscribirCI()"
           placeholder="Ej. 55651723"
@@ -44,17 +45,20 @@
         </div>
       </div>
 
-      <div class="fila-doble">
-        <div class="grupo-select">
+      <div class="fila-doble" style="display: grid; grid-template-columns: 1.45fr 1fr; gap: 1rem; width: 100%;">
+        <div class="grupo-select" style="min-width: 0;">
           <label>Nuevo Plan</label>
-          <select [(ngModel)]="datosRenovacion.plan" class="select-base">
-            <option value="1">Plan Básico (Bs 250)</option>
-            <option value="2">Mes Ilimitado (Bs 350)</option>
+          <select [(ngModel)]="datosRenovacion.plan" class="select-base" style="width: 100%; max-width: 100%; box-sizing: border-box;">
+            <option value="1">2 veces x semana - 8 clases (Bs. 240)</option>
+            <option value="2">3 veces x semana - 12 clases (Bs. 280)</option>
+            <option value="3">4 veces x semana - 16 clases (Bs. 330)</option>
+            <option value="4">Todos los horarios - Ilimitado (Bs. 400)</option>
+            <option value="5">Clase Suelta - 1 clase (Bs. 50)</option>
           </select>
         </div>
-        <div class="grupo-select">
+        <div class="grupo-select" style="min-width: 0;">
           <label>Método de Pago</label>
-          <select [(ngModel)]="datosRenovacion.metodoPago" class="select-base">
+          <select [(ngModel)]="datosRenovacion.metodoPago" class="select-base" style="width: 100%; max-width: 100%; box-sizing: border-box;">
             <option value="Efectivo">Efectivo</option>
             <option value="QR / Transferencia">QR / Transferencia</option>
           </select>

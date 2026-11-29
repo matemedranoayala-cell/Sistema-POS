@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BarraSuperiorComponent } from '../../../compartido/componentes/barra-superior/barra-superior.component';
 import { TarjetaAccionComponent } from '../../../compartido/componentes/tarjeta-accion/tarjeta-accion.component';
@@ -10,6 +10,8 @@ import { ModalNuevoAlumnoComponent } from '../componentes/modal-nuevo-alumno/mod
 import { ModalRenovarComponent } from '../componentes/modal-renovar/modal-renovar.component';
 import { ModalOpenMatComponent } from '../componentes/modal-open-mat/modal-open-mat.component';
 import { ModalArqueoComponent } from '../componentes/modal-arqueo/modal-arqueo.component';
+import { AlertaKombatComponent } from '../../../compartido/componentes/alerta-kombat/alerta-kombat.component';
+import { AlertaKombatService } from '../../../services/alerta-kombat.service';
 
 @Component({
   selector: 'app-inicio-recepcion',
@@ -25,16 +27,19 @@ import { ModalArqueoComponent } from '../componentes/modal-arqueo/modal-arqueo.c
     ModalNuevoAlumnoComponent,
     ModalRenovarComponent,
     ModalOpenMatComponent,
-    ModalArqueoComponent
+    ModalArqueoComponent,
+    AlertaKombatComponent
   ],
   templateUrl: './inicio-recepcion.component.html',
   styleUrls: ['./inicio-recepcion.component.css']
 })
 export class InicioRecepcionComponent {
   @ViewChild(TorniqueteMiniComponent) torniquete!: TorniqueteMiniComponent;
+  private alertaKombat = inject(AlertaKombatService);
 
   vistaActual = 'dashboard';
   tarjetaActiva = '';
+  ciParaRenovar = '';
 
   mostrarModalAlumno = false;
   mostrarModalRenovar = false;
@@ -46,6 +51,7 @@ export class InicioRecepcionComponent {
     if (tipo === 'nuevo-alumno') {
       this.mostrarModalAlumno = true;
     } else if (tipo === 'renovar') {
+      this.ciParaRenovar = '';
       this.mostrarModalRenovar = true;
     } else if (tipo === 'pase-diario') {
       this.mostrarModalOpenMat = true;
@@ -54,6 +60,18 @@ export class InicioRecepcionComponent {
     } else if (tipo === 'directorio') {
       this.vistaActual = 'directorio';
     }
+  }
+
+  abrirRenovacionDesdeDirectorio(ci: string) {
+    this.ciParaRenovar = ci;
+    this.vistaActual = 'dashboard';
+    this.mostrarModalRenovar = true;
+  }
+
+  onAlumnoGuardado() {
+    this.mostrarModalAlumno = false;
+    this.refrescarTorniquete();
+    this.alertaKombat.mostrarInscrito();
   }
 
   refrescarTorniquete() {

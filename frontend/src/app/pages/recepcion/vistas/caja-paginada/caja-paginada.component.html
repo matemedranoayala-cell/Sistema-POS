@@ -4,30 +4,77 @@
 
   <div
     (click)="$event.stopPropagation()"
-    style="width: 920px; max-width: 95vw; background: #ffffff; border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
+    style="width: 940px; max-width: 95vw; background: #ffffff; border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
 
     <div style="padding: 20px 28px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; background: #f8fafc;">
       <div>
-        <h3 style="margin: 0 0 4px 0; font-size: 1.3rem; color: #0f172a; font-weight: 700;">Caja y Ventas del Día</h3>
-        <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Transacciones registradas en el turno actual.</p>
+        <h3 style="margin: 0 0 4px 0; font-size: 1.3rem; color: #0f172a; font-weight: 700;">Caja y Movimientos del Día</h3>
+        <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Inscripciones, renovaciones y ventas registradas hoy.</p>
       </div>
-      <button
-        type="button"
-        (click)="volver.emit()"
-        style="background: transparent; border: none; color: #64748b; cursor: pointer; padding: 4px; display: flex; align-items: center;">
-        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="22" height="22">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <div style="background: #dcfce7; color: #166534; padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;">
+          Total: Bs {{ totalDelDia }}
+        </div>
+        <button
+          type="button"
+          (click)="volver.emit()"
+          style="background: transparent; border: none; color: #64748b; cursor: pointer; padding: 4px; display: flex; align-items: center;">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="22" height="22">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <div style="padding: 24px 28px;">
-      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px;">
+    <div style="padding: 20px 28px 24px 28px;">
+      <div style="display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap;">
+        <button type="button" (click)="aplicarFiltro('todos')"
+                [style.background]="filtroTipo === 'todos' ? '#0f172a' : '#f1f5f9'"
+                [style.color]="filtroTipo === 'todos' ? '#ffffff' : '#334155'"
+                style="border: none; padding: 7px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer;">
+          Todos ({{ todasLasTransacciones.length }})
+        </button>
+        <button type="button" (click)="aplicarFiltro('inscripcion')"
+                [style.background]="filtroTipo === 'inscripcion' ? '#dc2626' : '#fef2f2'"
+                [style.color]="filtroTipo === 'inscripcion' ? '#ffffff' : '#dc2626'"
+                style="border: none; padding: 7px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer;">
+          Inscripciones
+        </button>
+        <button type="button" (click)="aplicarFiltro('renovacion')"
+                [style.background]="filtroTipo === 'renovacion' ? '#2563eb' : '#eff6ff'"
+                [style.color]="filtroTipo === 'renovacion' ? '#ffffff' : '#2563eb'"
+                style="border: none; padding: 7px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer;">
+          Renovaciones
+        </button>
+        <button type="button" (click)="aplicarFiltro('venta')"
+                [style.background]="filtroTipo === 'venta' ? '#059669' : '#ecfdf5'"
+                [style.color]="filtroTipo === 'venta' ? '#ffffff' : '#059669'"
+                style="border: none; padding: 7px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer;">
+          Otras Ventas
+        </button>
+      </div>
+
+      <div *ngIf="transaccionesPaginadas.length === 0"
+           style="text-align: center; padding: 40px 16px; color: #64748b; font-size: 0.95rem;">
+        No hay movimientos registrados el día de hoy en esta categoría.
+      </div>
+
+      <div *ngIf="transaccionesPaginadas.length > 0"
+           style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px;">
         <div
           *ngFor="let item of transaccionesPaginadas"
           style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; background: #ffffff; display: flex; flex-direction: column; gap: 10px;">
-          <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-            <h4 style="margin: 0; font-size: 1rem; color: #0f172a; font-weight: 700;">{{ item.concepto }}</h4>
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
+            <div>
+              <span
+                [style.background]="item.tipo === 'inscripcion' ? '#fee2e2' : item.tipo === 'renovacion' ? '#dbeafe' : '#ede9fe'"
+                [style.color]="item.tipo === 'inscripcion' ? '#b91c1c' : item.tipo === 'renovacion' ? '#1d4ed8' : '#6d28d9'"
+                style="display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; text-transform: uppercase;">
+                {{ item.etiqueta }}
+              </span>
+              <h4 style="margin: 0; font-size: 1rem; color: #0f172a; font-weight: 700;">{{ item.concepto }}</h4>
+              <p style="margin: 4px 0 0 0; font-size: 0.82rem; color: #64748b;">{{ item.detalle }}</p>
+            </div>
             <span style="background: #dcfce7; color: #16a34a; font-weight: 700; font-size: 0.85rem; padding: 4px 10px; border-radius: 6px; white-space: nowrap;">
               {{ item.monto }}
             </span>
