@@ -38,21 +38,88 @@ export class ModalNuevoAlumnoComponent {
     this.cerrar.emit();
   }
 
+  filtrarSoloLetras(event: Event, campo: 'nombres' | 'apellidos') {
+    const input = event.target as HTMLInputElement;
+    const limpio = input.value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]/g, '');
+    input.value = limpio;
+    this.alumno[campo] = limpio;
+  }
+
+  filtrarSoloNumerosCI(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const limpio = input.value.replace(/\D/g, '');
+    input.value = limpio;
+    this.alumno.dni = limpio;
+  }
+
+  filtrarTelefonoBolivia(event: Event) {
+    const input = event.target as HTMLInputElement;
+    let limpio = input.value.replace(/\D/g, '');
+    limpio = limpio.replace(/^[^67]+/, '');
+    limpio = limpio.slice(0, 8);
+    input.value = limpio;
+    this.alumno.telefono = limpio;
+  }
+
+  private obtenerClasesPorPlan(planId: string): number {
+    const mapa: Record<string, number> = {
+      '1': 8,
+      '2': 12,
+      '3': 16,
+      '4': 999,
+      '5': 1
+    };
+    return mapa[planId] ?? 8;
+  }
+
   registrarAlumno() {
-    if (!this.alumno.nombres.trim() || !this.alumno.dni.trim() || !this.alumno.disciplina || !this.alumno.plan) {
-      this.toastr.warning('Completa Nombres, CI, Disciplina y Plan.', 'Datos Incompletos');
+    const regexLetras = /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+$/;
+    const regexSoloNumeros = /^\d+$/;
+    const regexCelularBolivia = /^[67]\d{7}$/;
+
+    const nombres = this.alumno.nombres.trim();
+    const apellidos = this.alumno.apellidos.trim();
+    const dni = this.alumno.dni.trim();
+    const telefono = this.alumno.telefono.trim();
+
+    if (!nombres || !apellidos || !dni || !telefono || !this.alumno.disciplina || !this.alumno.plan) {
+      this.toastr.warning('Completa Nombres, Apellidos, CI, Teléfono, Disciplina y Plan.', 'Datos Incompletos');
       return;
     }
 
-    this.alumnoService.inscribirAlumno(this.alumno).subscribe({
+    if (!regexLetras.test(nombres) || !regexLetras.test(apellidos)) {
+      this.toastr.warning('Nombres y Apellidos solo deben contener letras.', 'Formato Inválido');
+      return;
+    }
+
+    if (!regexSoloNumeros.test(dni)) {
+      this.toastr.warning('El CI debe contener únicamente números.', 'CI Inválido');
+      return;
+    }
+
+    if (!regexCelularBolivia.test(telefono)) {
+      this.toastr.warning('El teléfono boliviano debe tener 8 dígitos e iniciar con 6 o 7.', 'Teléfono Inválido');
+      return;
+    }
+
+    const payload = {
+      ...this.alumno,
+      nombres,
+      apellidos,
+      dni,
+      telefono,
+      clases_restantes: this.obtenerClasesPorPlan(this.alumno.plan)
+    };
+
+    this.alumnoService.inscribirAlumno(payload).subscribe({
       next: (respuesta) => {
         this.bitacoraService.registrarEvento(
           'Inscripcion Alumno',
           'Recepcion',
-          `Nuevo atleta inscrito: ${this.alumno.nombres} ${this.alumno.apellidos} (CI: ${this.alumno.dni}) - ${this.alumno.disciplina}`
+          `Nuevo atleta inscrito: ${nombres} ${apellidos} (CI: ${dni}) - ${this.alumno.disciplina}`
         ).subscribe();
 
-        this.toastr.success(`Atleta ${this.alumno.nombres} inscrito en la base de datos.`, 'Inscripcion Exitosa');
+        this.toastr.success(`Atleta ${nombres} inscrito en la base de datos.`, 'Inscripcion Exitosa');
         this.guardar.emit(respuesta);
         this.cerrar.emit();
       },

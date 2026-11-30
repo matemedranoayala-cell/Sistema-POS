@@ -17,6 +17,7 @@ export class RenovacionService {
     alumno?: number;
     dni?: string;
     plan_id?: number;
+    clases_restantes?: number;
     monto: number;
     metodo_pago: string;
     proximo_vencimiento: string;

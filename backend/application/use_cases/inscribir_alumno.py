@@ -38,6 +38,7 @@ class InscribirAlumnoUseCase:
             "telefono": str(datos.get("telefono") or "").strip(),
             "email": str(datos.get("email") or "").strip() or None,
             "plan_id": plan.id,
+            "clases_restantes": plan.clases,
             "disciplina_id": str(datos.get("disciplina_id") or "").strip() or None,
             "es_competidor": bool(datos.get("es_competidor")),
             "academia_origen": str(datos.get("academia_origen") or "").strip() or "Kombat",

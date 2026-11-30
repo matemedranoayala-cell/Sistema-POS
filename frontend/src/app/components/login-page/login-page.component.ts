@@ -1,4 +1,12 @@
-import { Component, HostListener } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  HostListener,
+  OnDestroy,
+  OnInit,
+  ViewChild
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -13,13 +21,14 @@ import { BotonPrimarioComponent } from '../../compartido/componentes/boton-prima
   templateUrl: './login-page.component.html',
   styleUrls: ['./login-page.component.css']
 })
-export class LoginPageComponent {
+export class LoginPageComponent implements OnInit, AfterViewInit, OnDestroy {
+  @ViewChild('seccionImagen') seccionImagen?: ElementRef<HTMLDivElement>;
+
   usuario = '';
   contrasena = '';
   cargando = false;
   mensajeError = '';
 
-  /** WhatsApp del administrador de la tienda (sin '+' ni espacios). */
   private readonly whatsappAdministrador = '59175282454';
   readonly rolesDisponibles = [
     'Administrador',
@@ -31,6 +40,16 @@ export class LoginPageComponent {
   usuarioRecuperacion = '';
   rolRecuperacion = '';
   errorRecuperacion = '';
+
+  introActiva = true;
+  faseIntro: 'saliendo' | 'golpeando' | 'retrocediendo' | 'terminada' = 'saliendo';
+  frameActual: 'guardia' | 'golpe1' | 'golpe2' = 'guardia';
+  poseGolpe = 'reposo';
+  etapaGrieta = 0;
+  impactoActual = 0;
+  estiloMoe: Record<string, string> = {};
+
+  private timers: ReturnType<typeof setTimeout>[] = [];
 
   constructor(
     private readonly authService: AuthService,
@@ -58,12 +77,120 @@ export class LoginPageComponent {
 
     const mensaje =
       `Hola, soy *${usuario}* (${this.rolRecuperacion}). ` +
-      `Olvidé mi contraseña de Kombat Manager. ¿Me ayudas a restablecerla, por favor?`;
+      'Olvidé mi contraseña de Kombat Manager. ¿Me ayudas a restablecerla, por favor?';
     const url = `https://wa.me/${this.whatsappAdministrador}?text=${encodeURIComponent(mensaje)}`;
-
-    // Se abre dentro del clic para que el navegador no lo bloquee como ventana emergente.
     window.open(url, '_blank');
     this.cerrarRecuperacion();
+  }
+
+  ngOnInit(): void {
+    ['/moe-guardia.png', '/moe-golpe-1.png', '/moe-golpe-2.png', '/vidrio-roto.png'].forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }
+
+  ngAfterViewInit(): void {
+    this.posicionarEnPoster(true);
+    this.programar(60, () => this.posicionarEnCentro());
+
+    this.programar(480, () => {
+      this.faseIntro = 'golpeando';
+      this.frameActual = 'golpe1';
+      this.poseGolpe = 'golpe-1';
+      this.etapaGrieta = 1;
+      this.impactoActual = 1;
+    });
+    this.programar(740, () => {
+      this.frameActual = 'guardia';
+      this.poseGolpe = 'guardia-prep';
+    });
+    this.programar(920, () => {
+      this.frameActual = 'golpe2';
+      this.poseGolpe = 'golpe-2';
+      this.etapaGrieta = 2;
+      this.impactoActual = 2;
+    });
+    this.programar(1180, () => {
+      this.frameActual = 'guardia';
+      this.poseGolpe = 'guardia-prep';
+    });
+    this.programar(1360, () => {
+      this.frameActual = 'golpe1';
+      this.poseGolpe = 'golpe-3';
+      this.etapaGrieta = 3;
+      this.impactoActual = 3;
+    });
+    this.programar(1640, () => {
+      this.frameActual = 'guardia';
+      this.poseGolpe = 'impulso-final';
+    });
+    this.programar(1860, () => {
+      this.frameActual = 'golpe2';
+      this.poseGolpe = 'golpe-4';
+      this.etapaGrieta = 4;
+      this.impactoActual = 4;
+    });
+    this.programar(2380, () => {
+      this.frameActual = 'guardia';
+      this.poseGolpe = 'reposo';
+      this.faseIntro = 'retrocediendo';
+      this.posicionarEnPoster(false);
+    });
+    this.programar(3120, () => {
+      this.faseIntro = 'terminada';
+      this.introActiva = false;
+    });
+  }
+
+  private programar(ms: number, fn: () => void): void {
+    this.timers.push(setTimeout(fn, ms));
+  }
+
+  private posicionarEnPoster(sinTransicion: boolean): void {
+    const rect = this.seccionImagen?.nativeElement.getBoundingClientRect();
+    if (rect && rect.width > 0 && rect.height > 0) {
+      const ancho = rect.width * 0.92;
+      const alto = rect.height * 0.66;
+      this.estiloMoe = {
+        left: `${rect.left + rect.width * 0.04}px`,
+        top: `${rect.top + rect.height * 0.36}px`,
+        width: `${ancho}px`,
+        height: `${alto}px`,
+        opacity: '1',
+        transition: sinTransicion ? 'none' : ''
+      };
+      return;
+    }
+
+    const anchoVentana = typeof window !== 'undefined' ? window.innerWidth : 1280;
+    const altoVentana = typeof window !== 'undefined' ? window.innerHeight : 720;
+    this.estiloMoe = {
+      left: `${anchoVentana * 0.65}px`,
+      top: `${altoVentana * 0.25}px`,
+      width: '280px',
+      height: '380px',
+      opacity: sinTransicion ? '1' : '0',
+      transition: sinTransicion ? 'none' : ''
+    };
+  }
+
+  private posicionarEnCentro(): void {
+    const anchoVentana = typeof window !== 'undefined' ? window.innerWidth : 1280;
+    const altoVentana = typeof window !== 'undefined' ? window.innerHeight : 720;
+    const anchoCentro = Math.min(520, anchoVentana * 0.78);
+    const altoCentro = Math.min(660, altoVentana * 0.86);
+    this.estiloMoe = {
+      left: `${(anchoVentana - anchoCentro) / 2}px`,
+      top: `${(altoVentana - altoCentro) / 2 + 16}px`,
+      width: `${anchoCentro}px`,
+      height: `${altoCentro}px`,
+      opacity: '1'
+    };
+  }
+
+  ngOnDestroy(): void {
+    this.timers.forEach((timer) => clearTimeout(timer));
   }
 
   async iniciarSesion(): Promise<void> {
@@ -74,7 +201,6 @@ export class LoginPageComponent {
 
     this.cargando = true;
     this.mensajeError = '';
-
     const response = await this.authService.login(this.usuario, this.contrasena);
 
     if (response.success) {

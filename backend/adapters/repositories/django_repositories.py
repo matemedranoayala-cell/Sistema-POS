@@ -284,11 +284,18 @@ class DjangoInscripcionRepository(IInscripcionRepository):
             proximo_vencimiento=proximo_vencimiento,
         )
         # Igual que en las renovaciones: el cobro aparece en Caja y Ventas.
-        Venta.objects.create(total=monto, metodo_pago=metodo_pago)
+        nombre = f"{alumno.nombre} {alumno.apellidos or ''}".strip()
+        Venta.objects.create(
+            total=monto,
+            metodo_pago=metodo_pago,
+            cliente_nombre=nombre,
+            cliente_telefono=alumno.telefono or "",
+            rol_cliente="Inscripción",
+            vendedor=usuario,
+        )
         # La inscripción cuenta como primer ingreso del día (comportamiento previo).
         Asistencia.objects.create(alumno=alumno, estado_acceso="Permitido")
 
-        nombre = f"{alumno.nombre} {alumno.apellidos or ''}".strip()
         Bitacora.objects.create(
             usuario=usuario,
             operacion="Pago de Inscripcion (RECEPCION)",
