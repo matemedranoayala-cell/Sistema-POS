@@ -10,7 +10,7 @@ SECRET_KEY = 'django-insecure-r88o#b35+*a2xo6i8m=9&fs1&bf^8z28e7xa_pqb=)rv1^^^('
 
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     'corsheaders',

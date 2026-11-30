@@ -1,5 +1,14 @@
-import { Component, OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  HostListener,
+  OnDestroy,
+  OnInit,
+  ViewChild
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { EntradaTextoComponent } from '../../compartido/componentes/entrada-texto/entrada-texto.component';
@@ -8,7 +17,7 @@ import { BotonPrimarioComponent } from '../../compartido/componentes/boton-prima
 @Component({
   selector: 'app-login-page',
   standalone: true,
-  imports: [CommonModule, EntradaTextoComponent, BotonPrimarioComponent],
+  imports: [CommonModule, FormsModule, EntradaTextoComponent, BotonPrimarioComponent],
   templateUrl: './login-page.component.html',
   styleUrls: ['./login-page.component.css']
 })
@@ -19,6 +28,18 @@ export class LoginPageComponent implements OnInit, AfterViewInit, OnDestroy {
   contrasena = '';
   cargando = false;
   mensajeError = '';
+
+  private readonly whatsappAdministrador = '59175282454';
+  readonly rolesDisponibles = [
+    'Administrador',
+    'Recepción / Caja',
+    'Coach / Entrenador',
+    'Encargado de Tienda'
+  ];
+  mostrarRecuperacion = false;
+  usuarioRecuperacion = '';
+  rolRecuperacion = '';
+  errorRecuperacion = '';
 
   introActiva = true;
   faseIntro: 'saliendo' | 'golpeando' | 'retrocediendo' | 'terminada' = 'saliendo';
@@ -35,6 +56,33 @@ export class LoginPageComponent implements OnInit, AfterViewInit, OnDestroy {
     private router: Router
   ) {}
 
+  abrirRecuperacion(): void {
+    this.usuarioRecuperacion = this.usuario.trim();
+    this.rolRecuperacion = '';
+    this.errorRecuperacion = '';
+    this.mostrarRecuperacion = true;
+  }
+
+  @HostListener('document:keydown.escape')
+  cerrarRecuperacion(): void {
+    this.mostrarRecuperacion = false;
+  }
+
+  enviarRecuperacionWhatsApp(): void {
+    const usuario = this.usuarioRecuperacion.trim();
+    if (!usuario || !this.rolRecuperacion) {
+      this.errorRecuperacion = 'Escribe tu usuario y selecciona tu rol.';
+      return;
+    }
+
+    const mensaje =
+      `Hola, soy *${usuario}* (${this.rolRecuperacion}). ` +
+      'Olvidé mi contraseña de Kombat Manager. ¿Me ayudas a restablecerla, por favor?';
+    const url = `https://wa.me/${this.whatsappAdministrador}?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, '_blank');
+    this.cerrarRecuperacion();
+  }
+
   ngOnInit(): void {
     ['/moe-guardia.png', '/moe-golpe-1.png', '/moe-golpe-2.png', '/vidrio-roto.png'].forEach((src) => {
       const img = new Image();
@@ -43,15 +91,9 @@ export class LoginPageComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    // 1. Posición inicial: Moe nace exactamente en su sitio dentro de moess.jpg
     this.posicionarEnPoster(true);
+    this.programar(60, () => this.posicionarEnCentro());
 
-    // 2. Sale desde el lado derecho hacia el centro de la pantalla negra
-    this.programar(60, () => {
-      this.posicionarEnCentro();
-    });
-
-    // 3. Golpe 1 (derecha -> grieta inicial izquierda)
     this.programar(480, () => {
       this.faseIntro = 'golpeando';
       this.frameActual = 'golpe1';
@@ -63,8 +105,6 @@ export class LoginPageComponent implements OnInit, AfterViewInit, OnDestroy {
       this.frameActual = 'guardia';
       this.poseGolpe = 'guardia-prep';
     });
-
-    // 4. Golpe 2 (izquierda -> grieta se expande a la derecha)
     this.programar(920, () => {
       this.frameActual = 'golpe2';
       this.poseGolpe = 'golpe-2';
@@ -75,8 +115,6 @@ export class LoginPageComponent implements OnInit, AfterViewInit, OnDestroy {
       this.frameActual = 'guardia';
       this.poseGolpe = 'guardia-prep';
     });
-
-    // 5. Golpe 3 (derecha fuerte -> grieta profunda por toda la pantalla)
     this.programar(1360, () => {
       this.frameActual = 'golpe1';
       this.poseGolpe = 'golpe-3';
@@ -87,24 +125,18 @@ export class LoginPageComponent implements OnInit, AfterViewInit, OnDestroy {
       this.frameActual = 'guardia';
       this.poseGolpe = 'impulso-final';
     });
-
-    // 6. Golpe 4 (remate final -> rompe completamente la pantalla con vidrio-roto.png)
     this.programar(1860, () => {
       this.frameActual = 'golpe2';
       this.poseGolpe = 'golpe-4';
       this.etapaGrieta = 4;
       this.impactoActual = 4;
     });
-
-    // 7. Retrocede en guardia de vuelta a su lugar exacto dentro de moess.jpg
     this.programar(2380, () => {
       this.frameActual = 'guardia';
       this.poseGolpe = 'reposo';
       this.faseIntro = 'retrocediendo';
       this.posicionarEnPoster(false);
     });
-
-    // 8. Termina la intro y deja el login limpio
     this.programar(3120, () => {
       this.faseIntro = 'terminada';
       this.introActiva = false;
@@ -117,39 +149,35 @@ export class LoginPageComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private posicionarEnPoster(sinTransicion: boolean): void {
     const rect = this.seccionImagen?.nativeElement.getBoundingClientRect();
-
     if (rect && rect.width > 0 && rect.height > 0) {
-      const ancho = rect.width * 0.92;
-      const alto = rect.height * 0.66;
       this.estiloMoe = {
-        left: `${rect.left + rect.width * 0.04}px`,
-        top: `${rect.top + rect.height * 0.36}px`,
-        width: `${ancho}px`,
-        height: `${alto}px`,
+        left: `${rect.left}px`,
+        top: `${rect.top}px`,
+        width: `${rect.width}px`,
+        height: `${rect.height}px`,
         opacity: '1',
         transition: sinTransicion ? 'none' : ''
       };
-    } else {
-      const anchoVentana = typeof window !== 'undefined' ? window.innerWidth : 1280;
-      const altoVentana = typeof window !== 'undefined' ? window.innerHeight : 720;
-      this.estiloMoe = {
-        left: `${anchoVentana * 0.65}px`,
-        top: `${altoVentana * 0.25}px`,
-        width: '280px',
-        height: '380px',
-        opacity: sinTransicion ? '1' : '0',
-        transition: sinTransicion ? 'none' : ''
-      };
+      return;
     }
+
+    const anchoVentana = typeof window !== 'undefined' ? window.innerWidth : 1280;
+    const altoVentana = typeof window !== 'undefined' ? window.innerHeight : 720;
+    this.estiloMoe = {
+      left: `${anchoVentana * 0.65}px`,
+      top: `${altoVentana * 0.25}px`,
+      width: '280px',
+      height: '380px',
+      opacity: sinTransicion ? '1' : '0',
+      transition: sinTransicion ? 'none' : ''
+    };
   }
 
   private posicionarEnCentro(): void {
     const anchoVentana = typeof window !== 'undefined' ? window.innerWidth : 1280;
     const altoVentana = typeof window !== 'undefined' ? window.innerHeight : 720;
-
     const anchoCentro = Math.min(520, anchoVentana * 0.78);
     const altoCentro = Math.min(660, altoVentana * 0.86);
-
     this.estiloMoe = {
       left: `${(anchoVentana - anchoCentro) / 2}px`,
       top: `${(altoVentana - altoCentro) / 2 + 16}px`,
@@ -160,7 +188,7 @@ export class LoginPageComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.timers.forEach((t) => clearTimeout(t));
+    this.timers.forEach((timer) => clearTimeout(timer));
   }
 
   async iniciarSesion(): Promise<void> {
@@ -171,7 +199,6 @@ export class LoginPageComponent implements OnInit, AfterViewInit, OnDestroy {
 
     this.cargando = true;
     this.mensajeError = '';
-
     const response = await this.authService.login(this.usuario, this.contrasena);
 
     if (response.success) {

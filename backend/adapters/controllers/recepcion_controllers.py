@@ -1,7 +1,15 @@
 from django.db.models import Q
+from zoneinfo import ZoneInfo
+
+from django.utils import timezone
 from rest_framework.response import Response
+from rest_framework.views import APIView
+from rest_framework.permissions import AllowAny
 from rest_framework import status
 from adapters.controllers.base_controller import BaseCleanController
+from adapters.repositories.django_repositories import DjangoAlumnoRepository, DjangoInscripcionRepository
+from application.use_cases.buscar_alumnos import BuscarAlumnosUseCase
+from application.use_cases.inscribir_alumno import InscribirAlumnoUseCase
 from infrastructure.django_apps.core_db.models import (
     Alumno,
     Pago,
@@ -18,29 +26,21 @@ class AlumnoController(BaseCleanController):
     model = Alumno
 
     def post(self, request):
-        datos = request.data.copy() if hasattr(request.data, 'copy') else dict(request.data)
-        plan_raw = datos.get('plan_id') or datos.get('plan')
-        plan_id_val = int(plan_raw) if plan_raw and str(plan_raw).isdigit() else 1
-        datos['plan_id'] = plan_id_val
-        datos['clases_restantes'] = CLASES_POR_PLAN.get(plan_id_val, 8)
-        request._full_data = datos
-
-        res = super().post(request)
-        if res.status_code == status.HTTP_201_CREATED and res.data.get('id'):
-            Asistencia.objects.create(
-                alumno_id=res.data['id'],
-                estado_acceso='Permitido'
+        hoy = timezone.localtime(timezone.now(), ZoneInfo("America/La_Paz")).date()
+        caso = InscribirAlumnoUseCase(DjangoInscripcionRepository())
+        datos = request.data.copy() if hasattr(request.data, "copy") else dict(request.data)
+        plan = datos.get("plan_id") or datos.get("plan")
+        datos["plan_id"] = int(plan) if plan and str(plan).isdigit() else 1
+        try:
+            resultado = caso.ejecutar(
+                datos=datos,
+                metodo_pago=datos.get("metodo_pago"),
+                usuario=datos.get("usuario"),
+                fecha_actual=hoy,
             )
-            nom = f"{datos.get('nombre') or datos.get('nombres') or ''} {datos.get('apellidos') or ''}".strip()
-            Venta.objects.create(
-                total=PRECIOS_POR_PLAN.get(plan_id_val, 240),
-                metodo_pago=datos.get('metodo_pago', 'Efectivo'),
-                cliente_nombre=nom,
-                cliente_telefono=str(datos.get('telefono', '') or ''),
-                rol_cliente='Inscripción',
-                vendedor=str(datos.get('usuario', 'recepcion') or 'recepcion')
-            )
-        return res
+        except ValueError as error:
+            return Response({"error": str(error)}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(resultado, status=status.HTTP_201_CREATED)
 
 
 class PagoController(BaseCleanController):
@@ -183,3 +183,21 @@ class AsistenciaController(BaseCleanController):
         item['telefono'] = alumno_obj.telefono or ''
         item['estado'] = nuevo.estado_acceso
         return Response(item, status=status.HTTP_201_CREATED)
+
+class BuscarAlumnosController(APIView):
+    """GET /api/alumnos/buscar/?criterio=ci|nombre&q=texto"""
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def get(self, request):
+        hoy = timezone.localtime(timezone.now(), ZoneInfo("America/La_Paz")).date()
+        caso = BuscarAlumnosUseCase(DjangoAlumnoRepository())
+        try:
+            resultados = caso.ejecutar(
+                criterio=request.query_params.get("criterio"),
+                termino=request.query_params.get("q"),
+                fecha_actual=hoy,
+            )
+        except ValueError as error:
+            return Response({"error": str(error)}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(resultados, status=status.HTTP_200_OK)

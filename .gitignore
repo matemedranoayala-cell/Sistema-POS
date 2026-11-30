@@ -43,6 +43,7 @@ __pycache__/
 *$py.class
 *.so
 .Python
+/backend/.venv/
 build/
 develop-eggs/
 downloads/
@@ -60,3 +61,4 @@ wheels/
 
 ### Local dev files ###
 requirements-dev.txt
+/backend/datos_semilla.json

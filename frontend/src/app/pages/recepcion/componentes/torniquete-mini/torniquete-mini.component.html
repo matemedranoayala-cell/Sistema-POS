@@ -1,155 +1,130 @@
 <div style="background: #ffffff; padding: 24px; border-radius: 12px; border: 1px solid #e5e7eb; max-width: 1000px; margin: 0 auto;">
-  <h2 style="margin: 0 0 16px 0; font-size: 18px; color: #111827;">Control de Acceso y Torniquete</h2>
+  <h2 style="margin: 0 0 16px; font-size: 18px; color: #111827;">Control de Acceso y Torniquete</h2>
 
-  <div style="display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
-    <button type="button"
-            (click)="seleccionarFiltro('dni')"
-            [style.background]="criterioFiltro === 'dni' ? '#111827' : '#f3f4f6'"
-            [style.color]="criterioFiltro === 'dni' ? '#ffffff' : '#374151'"
-            [style.border]="criterioFiltro === 'dni' ? '2px solid #111827' : '1px solid #d1d5db'"
-            style="padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;">
-      Filtrar por CI
-    </button>
+  <app-buscador-acceso
+    [buscando]="buscando"
+    (buscar)="buscar($event)"
+    (criterioCambiado)="limpiarBusqueda()">
+  </app-buscador-acceso>
 
-    <button type="button"
-            (click)="seleccionarFiltro('nombre')"
-            [style.background]="criterioFiltro === 'nombre' ? '#111827' : '#f3f4f6'"
-            [style.color]="criterioFiltro === 'nombre' ? '#ffffff' : '#374151'"
-            [style.border]="criterioFiltro === 'nombre' ? '2px solid #111827' : '1px solid #d1d5db'"
-            style="padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;">
-      Filtrar por Nombre
-    </button>
-
-    <button type="button"
-            (click)="seleccionarFiltro('vencerse')"
-            [style.background]="criterioFiltro === 'vencerse' ? '#dc2626' : '#fef2f2'"
-            [style.color]="criterioFiltro === 'vencerse' ? '#ffffff' : '#dc2626'"
-            [style.border]="criterioFiltro === 'vencerse' ? '2px solid #dc2626' : '1px solid #fecaca'"
-            style="padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;">
-      Próximos a Vencer (≤ 2 clases)
-    </button>
-  </div>
-
-  <div style="display: flex; gap: 12px; margin-bottom: 24px;">
-    <div style="position: relative; flex: 1;">
-      <svg style="position: absolute; left: 12px; top: 12px; width: 18px; height: 18px; color: #9ca3af;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-      </svg>
-      <input type="text"
-             [(ngModel)]="terminoBusqueda"
-             (ngModelChange)="ejecutarFiltro()"
-             (keyup.enter)="marcarIngreso()"
-             [disabled]="!criterioFiltro"
-             [placeholder]="obtenerPlaceholder()"
-             [style.background]="!criterioFiltro ? '#f9fafb' : '#ffffff'"
-             style="width: 100%; padding: 10px 16px 10px 38px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; outline: none; box-sizing: border-box;">
-    </div>
-    <button type="button"
-            (click)="marcarIngreso()"
-            [disabled]="!criterioFiltro || !terminoBusqueda.trim()"
-            [style.opacity]="(!criterioFiltro || !terminoBusqueda.trim()) ? '0.5' : '1'"
-            style="background: #111827; color: white; border: none; padding: 0 24px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px;">
-      Marcar Ingreso
-    </button>
-  </div>
-
-  <h3 style="font-size: 14px; color: #6b7280; font-weight: 600; margin-bottom: 12px; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px;">
-    {{ busquedaActiva ? 'Resultados del Filtro (' + asistenciasMostradas.length + ')' : 'Últimos 3 Alumnos Recientes' }}
-  </h3>
-
-  <div *ngIf="asistenciasMostradas.length === 0" style="text-align: center; padding: 32px 0; color: #6b7280; font-size: 14px;">
-    No se encontraron atletas{{ terminoBusqueda ? ' con "' + terminoBusqueda + '"' : '' }}.
-  </div>
-
-  <div *ngFor="let ingreso of asistenciasMostradas"
-       style="display: flex; align-items: center; padding: 16px 0; border-bottom: 1px solid #f3f4f6;">
-
-    <span style="width: 100px; color: #6b7280; font-size: 13px; display: flex; align-items: center; gap: 6px;">
-      <svg style="width: 14px; height: 14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-      {{ ingreso.fecha_hora | date:'shortTime' }}
-    </span>
-
-    <div style="flex: 1; padding-left: 16px; border-left: 2px solid #2563eb;">
-      <h4 style="margin: 0 0 4px 0; font-size: 15px; color: #111827; font-weight: 700;">{{ ingreso.nombre }}</h4>
-      <p style="margin: 0; font-size: 13px; color: #6b7280;">
-        CI: {{ ingreso.dni }} | Plan ID: {{ ingreso.plan }}
-        <strong *ngIf="ingreso.clases_restantes <= 0" style="color: #dc2626; margin-left: 8px;">
-          (Membresía finalizada: 0 clases)
-        </strong>
-        <strong *ngIf="ingreso.clases_restantes > 0 && ingreso.clases_restantes <= 2" style="color: #ef4444; margin-left: 8px;">
-          (Suscripción por agotarse: {{ ingreso.clases_restantes }} clases)
-        </strong>
-      </p>
-    </div>
-
-    <div style="display: flex; align-items: center; gap: 12px; margin-right: 16px;">
-      <span style="color: #6b7280; font-size: 14px;">{{ ingreso.academia || 'Kombat (Local)' }}</span>
-    </div>
-
-    <div style="display: flex; align-items: center; gap: 12px;">
-      <span [style.background]="ingreso.estado === 'Permitido' ? '#3b82f6' : '#ef4444'"
-            style="color: white; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600;">
-        {{ ingreso.estado }}
+  <ng-container *ngIf="resultados !== null; else sinBusqueda">
+    <div class="encabezado-lista">
+      <span>
+        {{ resultados.length }} coincidencia{{ resultados.length === 1 ? '' : 's' }}
+        por {{ ultimaBusqueda?.criterio === 'ci' ? 'CI' : 'nombre' }} "{{ ultimaBusqueda?.termino }}"
       </span>
-
-      <button type="button"
-              *ngIf="ingreso.clases_restantes <= 2"
-              (click)="enviarRecordatorioRenovacion(ingreso)"
-              style="background: #22c55e; color: #ffffff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px;">
-         Avisar WhatsApp
-      </button>
-
-      <button type="button"
-              (click)="verPerfil(ingreso)"
-              style="background: white; border: 1px solid #d1d5db; padding: 6px 12px; border-radius: 6px; font-size: 13px; cursor: pointer; color: #374151;">
-        Ver Perfil
-      </button>
+      <button type="button" class="boton-limpiar" (click)="limpiarBusqueda()">Limpiar</button>
     </div>
+    <div class="lista-registros">
+      <app-fila-acceso
+        *ngFor="let fila of resultadosEnTarjeta"
+        [fila]="fila"
+        [permitirIngreso]="true"
+        [procesando]="registrandoId === fila.alumnoId"
+        [deshabilitado]="registrandoId !== null"
+        (marcarIngreso)="marcarIngreso($event)"
+        (verPerfil)="verPerfil($event)">
+      </app-fila-acceso>
+      <button type="button" class="boton-mas-resultados" *ngIf="resultadosOcultos > 0" (click)="abrirModalResultados()">
+        + {{ resultadosOcultos }} coincidencia{{ resultadosOcultos === 1 ? '' : 's' }} más
+      </button>
+      <div class="mensaje-vacio" *ngIf="resultados.length === 0">
+        No se encontraron atletas con {{ ultimaBusqueda?.criterio === 'ci' ? 'el CI' : 'el nombre' }} "{{ ultimaBusqueda?.termino }}".
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #sinBusqueda>
+    <div class="encabezado-lista" *ngIf="ultimoIngreso"><span>Último ingreso</span></div>
+    <div class="lista-registros">
+      <app-fila-acceso *ngIf="ultimoIngreso; else sinIngresos" [fila]="ultimoIngreso" (verPerfil)="verPerfil($event)"></app-fila-acceso>
+      <ng-template #sinIngresos>
+        <div class="mensaje-vacio">Busca un atleta por CI o por nombre para registrar su ingreso.</div>
+      </ng-template>
+    </div>
+  </ng-template>
+
+  <div class="pie-torniquete">
+    <button
+      *ngIf="resultados && resultados.length > 1"
+      type="button"
+      class="boton-historial boton-resultados"
+      (click)="abrirModalResultados()">
+      Ver los {{ resultados.length }} resultados
+    </button>
+    <button type="button" class="boton-historial" (click)="verHistorialCompleto()">Ver historial completo</button>
   </div>
+
+  <section style="margin-top: 24px; padding-top: 18px; border-top: 1px solid #e5e7eb;">
+    <h3 style="margin: 0 0 12px; font-size: 15px; color: #374151;">Asistencias y clases por vencer</h3>
+    <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
+      <button type="button" (click)="seleccionarFiltro('dni')">Filtrar por CI</button>
+      <button type="button" (click)="seleccionarFiltro('nombre')">Filtrar por nombre</button>
+      <button type="button" (click)="seleccionarFiltro('vencerse')">Próximos a vencer (≤ 2 clases)</button>
+    </div>
+    <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+      <input
+        type="text"
+        [(ngModel)]="terminoBusqueda"
+        (ngModelChange)="ejecutarFiltro()"
+        [disabled]="!criterioFiltro || criterioFiltro === 'vencerse'"
+        [placeholder]="obtenerPlaceholder()"
+        style="flex: 1; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 8px;">
+    </div>
+    <div *ngIf="asistenciasMostradas.length === 0" class="mensaje-vacio">No hay asistencias que coincidan con el filtro.</div>
+    <div *ngFor="let ingreso of asistenciasMostradas"
+         style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f3f4f6; flex-wrap: wrap;">
+      <span style="min-width: 76px; color: #6b7280; font-size: 13px;">{{ ingreso.fecha_hora | date:'shortTime' }}</span>
+      <div style="flex: 1; min-width: 180px;">
+        <strong>{{ ingreso.nombre }}</strong>
+        <div style="font-size: 13px; color: #6b7280;">CI: {{ ingreso.dni }} | Plan ID: {{ ingreso.plan }}</div>
+        <strong *ngIf="ingreso.clases_restantes <= 0" style="color: #dc2626;">Membresía finalizada: 0 clases</strong>
+        <strong *ngIf="ingreso.clases_restantes > 0 && ingreso.clases_restantes <= 2" style="color: #ef4444;">
+          Quedan {{ ingreso.clases_restantes }} clases
+        </strong>
+      </div>
+      <span [style.color]="ingreso.estado === 'Permitido' ? '#2563eb' : '#dc2626'">{{ ingreso.estado }}</span>
+      <button type="button" *ngIf="ingreso.clases_restantes <= 2" (click)="enviarRecordatorioRenovacion(ingreso)">Avisar WhatsApp</button>
+      <button type="button" (click)="verPerfilFiltrado(ingreso)">Ver perfil</button>
+      <button type="button" *ngIf="ingreso.estado !== 'Permitido'" (click)="marcarIngresoFiltrado(ingreso)">Marcar ingreso</button>
+    </div>
+  </section>
 </div>
 
 <div *ngIf="perfilSeleccionado"
      (click)="cerrarPerfil()"
-     style="position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 9500; display: flex; align-items: center; justify-content: center; padding: 16px;">
+     style="position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 9500; display: flex; align-items: center; justify-content: center; padding: 16px;">
   <div (click)="$event.stopPropagation()"
-       style="background: #ffffff; width: 100%; max-width: 480px; border-radius: 14px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.25);">
-
-    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; margin-bottom: 16px;">
-      <h3 style="margin: 0; color: #111827; font-size: 18px;">Perfil del Atleta</h3>
-      <button type="button" (click)="cerrarPerfil()"
-              style="background: transparent; border: none; font-size: 20px; cursor: pointer; color: #6b7280;">✕</button>
+       style="background: #fff; width: 100%; max-width: 480px; border-radius: 14px; padding: 24px;">
+    <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+      <h3 style="margin: 0;">Perfil del atleta</h3>
+      <button type="button" (click)="cerrarPerfil()">Cerrar</button>
     </div>
-
-    <div style="display: grid; gap: 10px; font-size: 14px; color: #374151; margin-bottom: 20px;">
+    <div style="display: grid; gap: 8px;">
       <div><strong>Nombre:</strong> {{ perfilSeleccionado.nombre }}</div>
       <div><strong>CI:</strong> {{ perfilSeleccionado.dni }}</div>
       <div><strong>Teléfono:</strong> {{ perfilSeleccionado.telefono || 'Sin registrar' }}</div>
       <div><strong>Correo:</strong> {{ perfilSeleccionado.email }}</div>
       <div><strong>Disciplina:</strong> {{ perfilSeleccionado.disciplina }}</div>
-      <div><strong>Plan actual:</strong> {{ perfilSeleccionado.planNombre }}</div>
-      <div>
-        <strong>Clases restantes:</strong>
-        <span [style.color]="perfilSeleccionado.clases_restantes <= 2 ? '#dc2626' : '#059669'" style="font-weight: 700;">
-          {{ perfilSeleccionado.planId === 4 ? 'Ilimitado' : perfilSeleccionado.clases_restantes }}
-        </span>
-      </div>
+      <div><strong>Plan:</strong> {{ perfilSeleccionado.planNombre }}</div>
+      <div><strong>Clases restantes:</strong> {{ perfilSeleccionado.planId === 4 ? 'Ilimitado' : perfilSeleccionado.clases_restantes }}</div>
       <div><strong>Vencimiento:</strong> {{ perfilSeleccionado.vencimiento }}</div>
       <div><strong>Academia:</strong> {{ perfilSeleccionado.academia }}</div>
-      <div><strong>Último acceso:</strong> {{ perfilSeleccionado.estado }}</div>
     </div>
-
-    <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end;">
-      <button type="button" (click)="enviarRecordatorioRenovacion(perfilSeleccionado)"
-              style="background: #22c55e; color: #ffffff; border: none; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">
-         WhatsApp Web (QR)
-      </button>
-
-      <button type="button" (click)="abrirRenovacionDesdePerfil()"
-              style="background: #111827; color: #ffffff; border: none; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">
-        Renovar Alumno
-      </button>
+    <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px;">
+      <button type="button" (click)="enviarRecordatorioRenovacion(perfilSeleccionado)">WhatsApp</button>
+      <button type="button" (click)="abrirRenovacionDesdePerfil()">Renovar alumno</button>
     </div>
   </div>
 </div>
+
+<app-modal-resultados-acceso
+  *ngIf="mostrarModalResultados && resultados"
+  [resultados]="resultados"
+  [criterio]="ultimaBusqueda?.criterio ?? 'ci'"
+  [termino]="ultimaBusqueda?.termino ?? ''"
+  [registrandoId]="registrandoId"
+  (cerrar)="mostrarModalResultados = false"
+  (marcarIngreso)="marcarIngreso($event)"
+  (verPerfil)="verPerfil($event)">
+</app-modal-resultados-acceso>
