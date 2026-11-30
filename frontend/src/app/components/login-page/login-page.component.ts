@@ -150,13 +150,11 @@ export class LoginPageComponent implements OnInit, AfterViewInit, OnDestroy {
   private posicionarEnPoster(sinTransicion: boolean): void {
     const rect = this.seccionImagen?.nativeElement.getBoundingClientRect();
     if (rect && rect.width > 0 && rect.height > 0) {
-      const ancho = rect.width * 0.92;
-      const alto = rect.height * 0.66;
       this.estiloMoe = {
-        left: `${rect.left + rect.width * 0.04}px`,
-        top: `${rect.top + rect.height * 0.36}px`,
-        width: `${ancho}px`,
-        height: `${alto}px`,
+        left: `${rect.left}px`,
+        top: `${rect.top}px`,
+        width: `${rect.width}px`,
+        height: `${rect.height}px`,
         opacity: '1',
         transition: sinTransicion ? 'none' : ''
       };
