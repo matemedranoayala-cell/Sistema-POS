@@ -62,3 +62,7 @@ wheels/
 ### Local dev files ###
 requirements-dev.txt
 /backend/datos_semilla.json
+
+# Local environment settings
+.env
+!.env.example

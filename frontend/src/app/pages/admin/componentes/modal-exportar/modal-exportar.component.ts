@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { ToastrService } from 'ngx-toastr';
-import * as XLSX from 'xlsx';
 
 @Component({
   selector: 'app-modal-exportar',
@@ -59,7 +58,7 @@ export class ModalExportarComponent implements OnInit {
     });
   }
 
-  private generarArchivoXLSX(logsBD: any[]) {
+  private async generarArchivoXLSX(logsBD: any[]) {
     let datosParaExcel = logsBD.map(l => ({
       Fecha: l.fecha || this.fechaMaxima,
       Hora: l.hora || '',
@@ -81,6 +80,7 @@ export class ModalExportarComponent implements OnInit {
       datosParaExcel = datosParaExcel.filter(item => item.Rol.toUpperCase().includes(rolBuscado));
     }
 
+    const XLSX = await import('xlsx');
     const hoja = XLSX.utils.json_to_sheet(datosParaExcel);
     const libro = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(libro, hoja, 'Bitacora_Operativa');

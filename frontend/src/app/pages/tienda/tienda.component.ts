@@ -2,7 +2,6 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { forkJoin } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
-import * as XLSX from 'xlsx';
 import { BarraSuperiorTiendaComponent } from './componentes/barra-superior-tienda/barra-superior-tienda.component';
 import { TransaccionesTiendaComponent } from './componentes/transacciones-tienda/transacciones-tienda.component';
 import { AlertasStockComponent } from './componentes/alertas-stock/alertas-stock.component';
@@ -344,7 +343,7 @@ export class TiendaComponent implements OnInit {
     });
   }
 
-  exportarAExcel(filtros: { categoria: string; fechaInicio: string; fechaFin: string }) {
+  async exportarAExcel(filtros: { categoria: string; fechaInicio: string; fechaFin: string }) {
     const { categoria, fechaInicio, fechaFin } = filtros;
     if (!fechaInicio || !fechaFin || fechaInicio > fechaFin) {
       this.toastr.warning('Selecciona un rango de fechas válido.', 'Fechas');
@@ -390,6 +389,7 @@ export class TiendaComponent implements OnInit {
       return;
     }
 
+    const XLSX = await import('xlsx');
     const hoja = XLSX.utils.json_to_sheet(filas);
     const libro = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(libro, hoja, 'Ventas_Tienda');
