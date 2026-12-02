@@ -14,6 +14,7 @@ import { BotonPrimarioComponent } from '../../compartido/componentes/boton-prima
 })
 export class LoginPageComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('seccionImagen') seccionImagen?: ElementRef<HTMLDivElement>;
+  @ViewChild('audioIntro') audioIntro?: ElementRef<HTMLAudioElement>;
 
   usuario = '';
   contrasena = '';
@@ -29,6 +30,7 @@ export class LoginPageComponent implements OnInit, AfterViewInit, OnDestroy {
   estiloMoe: Record<string, string> = {};
 
   private timers: ReturnType<typeof setTimeout>[] = [];
+  private animacionIniciada = false;
 
   constructor(
     private readonly authService: AuthService,
@@ -43,69 +45,91 @@ export class LoginPageComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    // 1. Posición inicial: Moe nace exactamente en su sitio dentro de moess.jpg
     this.posicionarEnPoster(true);
+    this.iniciarAnimacionSincronizada();
+  }
 
-    // 2. Sale desde el lado derecho hacia el centro de la pantalla negra
-    this.programar(60, () => {
-      this.posicionarEnCentro();
-    });
+  iniciarAnimacionSincronizada(): void {
+    if (this.animacionIniciada) {
+      return;
+    }
 
-    // 3. Golpe 1 (derecha -> grieta inicial izquierda)
-    this.programar(480, () => {
+    const audio = this.audioIntro?.nativeElement;
+    if (!audio || audio.readyState < 2) {
+      return;
+    }
+
+    this.animacionIniciada = true;
+    audio.volume = 0.75;
+    audio.currentTime = 0;
+    void audio.play()
+      .then(() => this.programarInicioAnimacion(audio, 710))
+      .catch(() => this.programarAnimacion(audio));
+  }
+
+  private programarInicioAnimacion(audio: HTMLAudioElement, esperaMs: number): void {
+    this.timers.push(setTimeout(() => this.programarAnimacion(audio), esperaMs));
+  }
+
+  private programarAnimacion(audio: HTMLAudioElement): void {
+    const duracionReferencia = 3120;
+    const duracionAudio = Number.isFinite(audio.duration)
+      ? audio.duration * 1000
+      : duracionReferencia;
+    const escala = duracionAudio / duracionReferencia;
+    const tiempo = (ms: number): number => Math.round(ms * escala);
+
+    this.programar(tiempo(60), () => this.posicionarEnCentro());
+
+    this.programar(tiempo(480), () => {
       this.faseIntro = 'golpeando';
       this.frameActual = 'golpe1';
       this.poseGolpe = 'golpe-1';
       this.etapaGrieta = 1;
       this.impactoActual = 1;
     });
-    this.programar(740, () => {
+    this.programar(tiempo(740), () => {
       this.frameActual = 'guardia';
       this.poseGolpe = 'guardia-prep';
     });
 
-    // 4. Golpe 2 (izquierda -> grieta se expande a la derecha)
-    this.programar(920, () => {
+    this.programar(tiempo(920), () => {
       this.frameActual = 'golpe2';
       this.poseGolpe = 'golpe-2';
       this.etapaGrieta = 2;
       this.impactoActual = 2;
     });
-    this.programar(1180, () => {
+    this.programar(tiempo(1180), () => {
       this.frameActual = 'guardia';
       this.poseGolpe = 'guardia-prep';
     });
 
-    // 5. Golpe 3 (derecha fuerte -> grieta profunda por toda la pantalla)
-    this.programar(1360, () => {
+    this.programar(tiempo(1360), () => {
       this.frameActual = 'golpe1';
       this.poseGolpe = 'golpe-3';
       this.etapaGrieta = 3;
       this.impactoActual = 3;
     });
-    this.programar(1640, () => {
+    this.programar(tiempo(1640), () => {
       this.frameActual = 'guardia';
       this.poseGolpe = 'impulso-final';
     });
 
-    // 6. Golpe 4 (remate final -> rompe completamente la pantalla con vidrio-roto.png)
-    this.programar(1860, () => {
+    this.programar(tiempo(1860), () => {
       this.frameActual = 'golpe2';
       this.poseGolpe = 'golpe-4';
       this.etapaGrieta = 4;
       this.impactoActual = 4;
     });
 
-    // 7. Retrocede en guardia de vuelta a su lugar exacto dentro de moess.jpg
-    this.programar(2380, () => {
+    this.programar(tiempo(2380), () => {
       this.frameActual = 'guardia';
       this.poseGolpe = 'reposo';
       this.faseIntro = 'retrocediendo';
       this.posicionarEnPoster(false);
     });
 
-    // 8. Termina la intro y deja el login limpio
-    this.programar(3120, () => {
+    this.programar(tiempo(3120), () => {
       this.faseIntro = 'terminada';
       this.introActiva = false;
     });
@@ -161,6 +185,7 @@ export class LoginPageComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.timers.forEach((t) => clearTimeout(t));
+    this.audioIntro?.nativeElement.pause();
   }
 
   async iniciarSesion(): Promise<void> {

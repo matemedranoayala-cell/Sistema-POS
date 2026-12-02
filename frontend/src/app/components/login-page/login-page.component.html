@@ -1,4 +1,10 @@
 <div class="fondo-oscuro">
+  <audio
+    #audioIntro
+    src="/intro-login.mpeg"
+    preload="auto"
+    (canplay)="iniciarAnimacionSincronizada()"
+  ></audio>
   <div class="tarjeta-login">
 
     <div class="seccion-formulario">
