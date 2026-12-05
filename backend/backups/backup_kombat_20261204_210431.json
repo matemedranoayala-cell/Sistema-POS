@@ -1,0 +1,4276 @@
+[
+{
+  "model": "core_db.empleado",
+  "pk": "1111111",
+  "fields": {
+    "nombre": "Recepción",
+    "apellido": "Turno"
+  }
+},
+{
+  "model": "core_db.empleado",
+  "pk": "12345678",
+  "fields": {
+    "nombre": "Mauricio",
+    "apellido": "Admin"
+  }
+},
+{
+  "model": "core_db.empleado",
+  "pk": "13",
+  "fields": {
+    "nombre": "recepcion123",
+    "apellido": "RECEPCION"
+  }
+},
+{
+  "model": "core_db.empleado",
+  "pk": "14",
+  "fields": {
+    "nombre": "couch77",
+    "apellido": "COACH"
+  }
+},
+{
+  "model": "core_db.empleado",
+  "pk": "15",
+  "fields": {
+    "nombre": "andrecarck12@gmail.com",
+    "apellido": "COACH"
+  }
+},
+{
+  "model": "core_db.empleado",
+  "pk": "2222222",
+  "fields": {
+    "nombre": "Admin",
+    "apellido": "Head"
+  }
+},
+{
+  "model": "core_db.empleado",
+  "pk": "3333333",
+  "fields": {
+    "nombre": "Coach",
+    "apellido": "Principal"
+  }
+},
+{
+  "model": "core_db.usuario",
+  "pk": 2,
+  "fields": {
+    "ci_empleado": "12345678",
+    "username": "admin",
+    "password_hash": "pbkdf2_sha256$1500000$sVbpP0vWQKAtgjNrHyXxgs$BT1VvIRNQ2sewj8umBZI+WSHAG5akGIr13BdSb051WM=",
+    "rol": "SUPERADMIN",
+    "activo": true
+  }
+},
+{
+  "model": "core_db.usuario",
+  "pk": 3,
+  "fields": {
+    "ci_empleado": "1111111",
+    "username": "recepcion",
+    "password_hash": "pbkdf2_sha256$1500000$yRrwnVCU4SEWFx0QbNrTAK$tkF/8JX+idI/vU9Nev3SeuCiHJPBfp3ekgEFav1ayUo=",
+    "rol": "RECEPCIONISTA",
+    "activo": false
+  }
+},
+{
+  "model": "core_db.usuario",
+  "pk": 4,
+  "fields": {
+    "ci_empleado": "2222222",
+    "username": "encargado",
+    "password_hash": "pbkdf2_sha256$1500000$yFJySKqBhkYELSGG9LY5fG$T9FX579DmLpVhPJRWi2K8o8+YL7sO+P6ojoS6CINd14=",
+    "rol": "SUPERADMIN",
+    "activo": true
+  }
+},
+{
+  "model": "core_db.usuario",
+  "pk": 5,
+  "fields": {
+    "ci_empleado": "3333333",
+    "username": "entrenador",
+    "password_hash": "pbkdf2_sha256$1500000$vjr6caUkBvMBrPj1ZgkNcu$4eUmgjrk4/onn1UOHFb4ZAJurSHErMYTmpcT8vY7pxI=",
+    "rol": "ENCARGADO_TIENDA",
+    "activo": true
+  }
+},
+{
+  "model": "core_db.alumno",
+  "pk": 1,
+  "fields": {
+    "nombre": "MAURICIO",
+    "apellidos": "ALVARADO",
+    "dni": "1442314",
+    "telefono": "75875079",
+    "email": "lpze.mauriciogerardo.lero.al@unifranz.edu.bo",
+    "plan_id": 1,
+    "disciplina_id": "1",
+    "es_competidor": false,
+    "academia_origen": "Kombat",
+    "asociacion": null,
+    "fecha_inscripcion": "2026-09-30T03:20:05.771Z",
+    "estado": "Activo",
+    "clases_restantes": 7
+  }
+},
+{
+  "model": "core_db.alumno",
+  "pk": 4,
+  "fields": {
+    "nombre": "nicol",
+    "apellidos": "lopez",
+    "dni": "12345678",
+    "telefono": "12345678",
+    "email": "nicolopez@gmail.com",
+    "plan_id": 1,
+    "disciplina_id": "2",
+    "es_competidor": false,
+    "academia_origen": "Kombat",
+    "asociacion": null,
+    "fecha_inscripcion": "2026-09-30T03:49:40.966Z",
+    "estado": "Activo",
+    "clases_restantes": 7
+  }
+},
+{
+  "model": "core_db.alumno",
+  "pk": 6,
+  "fields": {
+    "nombre": "MAURICIO",
+    "apellidos": "ALVARADO",
+    "dni": "88888888",
+    "telefono": "75875079",
+    "email": "lpze.mauriciogerardo.lero.al@unifranz.edu.bo",
+    "plan_id": 1,
+    "disciplina_id": "2",
+    "es_competidor": false,
+    "academia_origen": "Kombat",
+    "asociacion": null,
+    "fecha_inscripcion": "2026-09-30T22:01:51.747Z",
+    "estado": "Activo",
+    "clases_restantes": 8
+  }
+},
+{
+  "model": "core_db.alumno",
+  "pk": 7,
+  "fields": {
+    "nombre": "MAURICIO",
+    "apellidos": "ALVARADO",
+    "dni": "1234524324",
+    "telefono": "75875079",
+    "email": "lpze.mauriciogerardo.lero.al@unifranz.edu.bo",
+    "plan_id": 1,
+    "disciplina_id": "2",
+    "es_competidor": false,
+    "academia_origen": "Kombat",
+    "asociacion": null,
+    "fecha_inscripcion": "2026-09-30T22:08:31.328Z",
+    "estado": "Activo",
+    "clases_restantes": 8
+  }
+},
+{
+  "model": "core_db.alumno",
+  "pk": 8,
+  "fields": {
+    "nombre": "kakaka",
+    "apellidos": "papap",
+    "dni": "1442311",
+    "telefono": "6587594",
+    "email": "kaka@gmail.com",
+    "plan_id": 2,
+    "disciplina_id": "Boxeo Teens",
+    "es_competidor": true,
+    "academia_origen": "Iron Kick",
+    "asociacion": "bbj",
+    "fecha_inscripcion": "2026-10-03T01:51:29.224Z",
+    "estado": "Activo",
+    "clases_restantes": 8
+  }
+},
+{
+  "model": "core_db.alumno",
+  "pk": 9,
+  "fields": {
+    "nombre": "MAURICIO",
+    "apellidos": "ALVARADO",
+    "dni": "234234",
+    "telefono": "75875079",
+    "email": "lpze.mauriciogerardo.lero.al@unifranz.edu.bo",
+    "plan_id": 1,
+    "disciplina_id": "MMA",
+    "es_competidor": true,
+    "academia_origen": "Kombat",
+    "asociacion": "",
+    "fecha_inscripcion": "2026-10-03T16:19:35.185Z",
+    "estado": "Activo",
+    "clases_restantes": 8
+  }
+},
+{
+  "model": "core_db.alumno",
+  "pk": 10,
+  "fields": {
+    "nombre": "Mauricio",
+    "apellidos": "Alvarado",
+    "dni": "12341121",
+    "telefono": "77657362",
+    "email": "puma@gmail.com",
+    "plan_id": 2,
+    "disciplina_id": "Kickboxing",
+    "es_competidor": false,
+    "academia_origen": "Kombat (Local)",
+    "asociacion": "",
+    "fecha_inscripcion": "2026-10-14T01:37:31.435Z",
+    "estado": "Activo",
+    "clases_restantes": 8
+  }
+},
+{
+  "model": "core_db.alumno",
+  "pk": 11,
+  "fields": {
+    "nombre": "carlos",
+    "apellidos": "",
+    "dni": "99988878",
+    "telefono": "",
+    "email": "",
+    "plan_id": 1,
+    "disciplina_id": "Open Mat",
+    "es_competidor": false,
+    "academia_origen": "Mizu",
+    "asociacion": "",
+    "fecha_inscripcion": "2026-10-14T01:39:39.134Z",
+    "estado": "Activo",
+    "clases_restantes": 8
+  }
+},
+{
+  "model": "core_db.alumno",
+  "pk": 12,
+  "fields": {
+    "nombre": "lalalor",
+    "apellidos": "",
+    "dni": "99977755",
+    "telefono": "",
+    "email": "",
+    "plan_id": 1,
+    "disciplina_id": "Open Mat",
+    "es_competidor": false,
+    "academia_origen": "japan",
+    "asociacion": "",
+    "fecha_inscripcion": "2026-10-14T01:42:39.181Z",
+    "estado": "Activo",
+    "clases_restantes": 8
+  }
+},
+{
+  "model": "core_db.alumno",
+  "pk": 13,
+  "fields": {
+    "nombre": "carlos",
+    "apellidos": "kajla",
+    "dni": "55651723",
+    "telefono": "75875079",
+    "email": "carlos112@gmail.com",
+    "plan_id": 2,
+    "disciplina_id": "MMA",
+    "es_competidor": false,
+    "academia_origen": "Kombat (Local)",
+    "asociacion": "",
+    "fecha_inscripcion": "2026-10-14T02:01:21.389Z",
+    "estado": "Activo",
+    "clases_restantes": 8
+  }
+},
+{
+  "model": "core_db.alumno",
+  "pk": 14,
+  "fields": {
+    "nombre": "Lero",
+    "apellidos": "Gerardo",
+    "dni": "12332141",
+    "telefono": "44445555",
+    "email": "mauriciogerardo987654321@gmail.com",
+    "plan_id": 2,
+    "disciplina_id": "Kickboxing",
+    "es_competidor": false,
+    "academia_origen": "Kombat (Local)",
+    "asociacion": "",
+    "fecha_inscripcion": "2026-10-14T02:31:06.079Z",
+    "estado": "Activo",
+    "clases_restantes": 7
+  }
+},
+{
+  "model": "core_db.alumno",
+  "pk": 15,
+  "fields": {
+    "nombre": "ronal",
+    "apellidos": "perez",
+    "dni": "12420412",
+    "telefono": "75875079",
+    "email": "ronal@gmail.com",
+    "plan_id": 2,
+    "disciplina_id": "MMA",
+    "es_competidor": false,
+    "academia_origen": "Kombat (Local)",
+    "asociacion": "",
+    "fecha_inscripcion": "2026-11-14T14:40:27.393Z",
+    "estado": "Activo",
+    "clases_restantes": 12
+  }
+},
+{
+  "model": "core_db.alumno",
+  "pk": 16,
+  "fields": {
+    "nombre": "matio",
+    "apellidos": "niggaas",
+    "dni": "1552365",
+    "telefono": "61742012",
+    "email": "matio@gmail.com",
+    "plan_id": 1,
+    "disciplina_id": "Kickboxing",
+    "es_competidor": false,
+    "academia_origen": "Kombat (Local)",
+    "asociacion": "",
+    "fecha_inscripcion": "2026-11-14T14:57:34.938Z",
+    "estado": "Activo",
+    "clases_restantes": 8
+  }
+},
+{
+  "model": "core_db.alumno",
+  "pk": 18,
+  "fields": {
+    "nombre": "Lero",
+    "apellidos": "Gerardo",
+    "dni": "33356121",
+    "telefono": "75875079",
+    "email": "mauriciogerardo987654321@gmail.com",
+    "plan_id": 2,
+    "disciplina_id": "MMA",
+    "es_competidor": false,
+    "academia_origen": "Kombat (Local)",
+    "asociacion": "",
+    "fecha_inscripcion": "2026-11-29T00:44:07.008Z",
+    "estado": "Activo",
+    "clases_restantes": 12
+  }
+},
+{
+  "model": "core_db.alumno",
+  "pk": 20,
+  "fields": {
+    "nombre": "Lero",
+    "apellidos": "Gerardo",
+    "dni": "11112223",
+    "telefono": "75875079",
+    "email": "mauriciogerardo987654321@gmail.com",
+    "plan_id": 2,
+    "disciplina_id": "Kickboxing",
+    "es_competidor": false,
+    "academia_origen": "Kombat (Local)",
+    "asociacion": "",
+    "fecha_inscripcion": "2026-11-29T01:21:42.555Z",
+    "estado": "Activo",
+    "clases_restantes": 12
+  }
+},
+{
+  "model": "core_db.alumno",
+  "pk": 23,
+  "fields": {
+    "nombre": "Lero",
+    "apellidos": "Gerardo",
+    "dni": "112312312",
+    "telefono": "123123213",
+    "email": "mauriciogerardo987654321@gmail.com",
+    "plan_id": 2,
+    "disciplina_id": "MMA",
+    "es_competidor": false,
+    "academia_origen": "Kombat (Local)",
+    "asociacion": "",
+    "fecha_inscripcion": "2026-11-29T01:39:21.397Z",
+    "estado": "Activo",
+    "clases_restantes": 12
+  }
+},
+{
+  "model": "core_db.alumno",
+  "pk": 24,
+  "fields": {
+    "nombre": "Lero",
+    "apellidos": "Gerardo",
+    "dni": "42321241",
+    "telefono": "12414435",
+    "email": "mauriciogerardo987654321@gmail.com",
+    "plan_id": 1,
+    "disciplina_id": "MMA",
+    "es_competidor": false,
+    "academia_origen": "Kombat (Local)",
+    "asociacion": "",
+    "fecha_inscripcion": "2026-11-29T01:40:02.364Z",
+    "estado": "Activo",
+    "clases_restantes": 8
+  }
+},
+{
+  "model": "core_db.pago",
+  "pk": 2,
+  "fields": {
+    "alumno": 4,
+    "monto": "300.00",
+    "fecha_pago": "2026-09-30T15:21:07.667Z",
+    "proximo_vencimiento": "2026-10-30",
+    "metodo_pago": "efectivo"
+  }
+},
+{
+  "model": "core_db.pago",
+  "pk": 3,
+  "fields": {
+    "alumno": 4,
+    "monto": "300.00",
+    "fecha_pago": "2026-09-30T22:12:43.085Z",
+    "proximo_vencimiento": "2026-10-30",
+    "metodo_pago": "efectivo"
+  }
+},
+{
+  "model": "core_db.pago",
+  "pk": 6,
+  "fields": {
+    "alumno": 13,
+    "monto": "350.00",
+    "fecha_pago": "2026-10-14T02:02:42.847Z",
+    "proximo_vencimiento": "2026-11-13",
+    "metodo_pago": "QR / Transferencia"
+  }
+},
+{
+  "model": "core_db.pago",
+  "pk": 7,
+  "fields": {
+    "alumno": 14,
+    "monto": "350.00",
+    "fecha_pago": "2026-10-14T02:31:26.329Z",
+    "proximo_vencimiento": "2026-11-13",
+    "metodo_pago": "QR / Transferencia"
+  }
+},
+{
+  "model": "core_db.pago",
+  "pk": 8,
+  "fields": {
+    "alumno": 6,
+    "monto": "240.00",
+    "fecha_pago": "2026-12-02T22:20:53.601Z",
+    "proximo_vencimiento": "2027-01-01",
+    "metodo_pago": "Efectivo"
+  }
+},
+{
+  "model": "core_db.asistencia",
+  "pk": 2,
+  "fields": {
+    "alumno": 4,
+    "fecha_hora": "2026-09-30T03:50:01.055Z",
+    "estado_acceso": "Permitido"
+  }
+},
+{
+  "model": "core_db.asistencia",
+  "pk": 3,
+  "fields": {
+    "alumno": 4,
+    "fecha_hora": "2026-09-30T03:53:19.155Z",
+    "estado_acceso": "Permitido"
+  }
+},
+{
+  "model": "core_db.asistencia",
+  "pk": 6,
+  "fields": {
+    "alumno": 1,
+    "fecha_hora": "2026-10-02T01:26:40.250Z",
+    "estado_acceso": "Permitido"
+  }
+},
+{
+  "model": "core_db.asistencia",
+  "pk": 9,
+  "fields": {
+    "alumno": 4,
+    "fecha_hora": "2026-10-02T01:26:40.433Z",
+    "estado_acceso": "Permitido"
+  }
+},
+{
+  "model": "core_db.asistencia",
+  "pk": 11,
+  "fields": {
+    "alumno": 6,
+    "fecha_hora": "2026-10-02T01:26:40.648Z",
+    "estado_acceso": "Permitido"
+  }
+},
+{
+  "model": "core_db.asistencia",
+  "pk": 15,
+  "fields": {
+    "alumno": 14,
+    "fecha_hora": "2026-10-14T02:31:06.088Z",
+    "estado_acceso": "Permitido"
+  }
+},
+{
+  "model": "core_db.asistencia",
+  "pk": 16,
+  "fields": {
+    "alumno": 1,
+    "fecha_hora": "2026-11-14T14:20:03.153Z",
+    "estado_acceso": "Permitido"
+  }
+},
+{
+  "model": "core_db.asistencia",
+  "pk": 17,
+  "fields": {
+    "alumno": 4,
+    "fecha_hora": "2026-11-14T14:32:44.319Z",
+    "estado_acceso": "Permitido"
+  }
+},
+{
+  "model": "core_db.asistencia",
+  "pk": 19,
+  "fields": {
+    "alumno": 15,
+    "fecha_hora": "2026-11-14T14:40:27.410Z",
+    "estado_acceso": "Permitido"
+  }
+},
+{
+  "model": "core_db.asistencia",
+  "pk": 20,
+  "fields": {
+    "alumno": 16,
+    "fecha_hora": "2026-11-14T14:57:34.960Z",
+    "estado_acceso": "Permitido"
+  }
+},
+{
+  "model": "core_db.asistencia",
+  "pk": 22,
+  "fields": {
+    "alumno": 18,
+    "fecha_hora": "2026-11-29T00:44:07.017Z",
+    "estado_acceso": "Permitido"
+  }
+},
+{
+  "model": "core_db.asistencia",
+  "pk": 24,
+  "fields": {
+    "alumno": 20,
+    "fecha_hora": "2026-11-29T01:21:42.569Z",
+    "estado_acceso": "Permitido"
+  }
+},
+{
+  "model": "core_db.asistencia",
+  "pk": 27,
+  "fields": {
+    "alumno": 23,
+    "fecha_hora": "2026-11-29T01:39:21.407Z",
+    "estado_acceso": "Permitido"
+  }
+},
+{
+  "model": "core_db.asistencia",
+  "pk": 28,
+  "fields": {
+    "alumno": 24,
+    "fecha_hora": "2026-11-29T01:40:02.367Z",
+    "estado_acceso": "Permitido"
+  }
+},
+{
+  "model": "core_db.asistencia",
+  "pk": 37,
+  "fields": {
+    "alumno": 6,
+    "fecha_hora": "2026-11-29T21:11:05.007Z",
+    "estado_acceso": "Permitido"
+  }
+},
+{
+  "model": "core_db.asistencia",
+  "pk": 39,
+  "fields": {
+    "alumno": 14,
+    "fecha_hora": "2026-12-05T00:56:46.141Z",
+    "estado_acceso": "Permitido"
+  }
+},
+{
+  "model": "core_db.producto",
+  "pk": 1,
+  "fields": {
+    "nombre": "Red Bull 250ml",
+    "sku": "ENE-001",
+    "precio": "18.00",
+    "stock": 1,
+    "categoria": "Bebidas energizantes"
+  }
+},
+{
+  "model": "core_db.producto",
+  "pk": 2,
+  "fields": {
+    "nombre": "Monster Energy 473ml",
+    "sku": "ENE-002",
+    "precio": "22.00",
+    "stock": 4,
+    "categoria": "Bebidas energizantes"
+  }
+},
+{
+  "model": "core_db.producto",
+  "pk": 3,
+  "fields": {
+    "nombre": "Barra proteica chocolate",
+    "sku": "BAR-001",
+    "precio": "12.00",
+    "stock": 0,
+    "categoria": "Barras proteicas"
+  }
+},
+{
+  "model": "core_db.producto",
+  "pk": 4,
+  "fields": {
+    "nombre": "Barra proteica frutilla",
+    "sku": "BAR-002",
+    "precio": "12.00",
+    "stock": 0,
+    "categoria": "Barras proteicas"
+  }
+},
+{
+  "model": "core_db.producto",
+  "pk": 5,
+  "fields": {
+    "nombre": "Lapiz",
+    "sku": "IND-4675",
+    "precio": "5.00",
+    "stock": 8,
+    "categoria": "Indumentaria Kombat"
+  }
+},
+{
+  "model": "core_db.producto",
+  "pk": 6,
+  "fields": {
+    "nombre": "papay",
+    "sku": "SUP-5571",
+    "precio": "20.00",
+    "stock": 9,
+    "categoria": "Suplementos y Barras"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 1,
+  "fields": {
+    "fecha": "2026-10-14T01:39:39.298Z",
+    "total": "30.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 2,
+  "fields": {
+    "fecha": "2026-10-14T01:42:39.250Z",
+    "total": "30.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 3,
+  "fields": {
+    "fecha": "2026-10-14T02:31:26.332Z",
+    "total": "350.00",
+    "metodo_pago": "QR / Transferencia",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 4,
+  "fields": {
+    "fecha": "2026-10-17T02:57:58.057Z",
+    "total": "12.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 5,
+  "fields": {
+    "fecha": "2026-10-17T02:57:59.262Z",
+    "total": "12.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 6,
+  "fields": {
+    "fecha": "2026-10-17T02:57:59.941Z",
+    "total": "22.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 7,
+  "fields": {
+    "fecha": "2026-10-17T02:58:00.513Z",
+    "total": "22.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 8,
+  "fields": {
+    "fecha": "2026-10-17T02:58:03.520Z",
+    "total": "12.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 9,
+  "fields": {
+    "fecha": "2026-10-17T02:58:04.621Z",
+    "total": "22.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 10,
+  "fields": {
+    "fecha": "2026-10-17T02:58:04.820Z",
+    "total": "22.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 11,
+  "fields": {
+    "fecha": "2026-10-17T02:58:05.173Z",
+    "total": "22.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 12,
+  "fields": {
+    "fecha": "2026-10-17T02:58:05.771Z",
+    "total": "22.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 13,
+  "fields": {
+    "fecha": "2026-10-17T02:58:10.639Z",
+    "total": "22.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 14,
+  "fields": {
+    "fecha": "2026-10-17T02:58:12.475Z",
+    "total": "22.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 15,
+  "fields": {
+    "fecha": "2026-10-17T14:45:34.641Z",
+    "total": "12.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 16,
+  "fields": {
+    "fecha": "2026-10-17T14:45:34.780Z",
+    "total": "12.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 17,
+  "fields": {
+    "fecha": "2026-10-17T14:45:34.870Z",
+    "total": "12.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 18,
+  "fields": {
+    "fecha": "2026-10-17T14:45:35.923Z",
+    "total": "12.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 19,
+  "fields": {
+    "fecha": "2026-10-17T14:45:36.483Z",
+    "total": "12.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 20,
+  "fields": {
+    "fecha": "2026-10-17T14:45:37.044Z",
+    "total": "12.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 21,
+  "fields": {
+    "fecha": "2026-10-17T14:45:37.807Z",
+    "total": "12.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 22,
+  "fields": {
+    "fecha": "2026-10-17T14:45:38.509Z",
+    "total": "12.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 23,
+  "fields": {
+    "fecha": "2026-10-30T19:29:49.771Z",
+    "total": "30.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 24,
+  "fields": {
+    "fecha": "2026-10-30T19:30:12.173Z",
+    "total": "24.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "",
+    "cliente_telefono": "",
+    "rol_cliente": "",
+    "vendedor": "",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 33,
+  "fields": {
+    "fecha": "2026-10-31T00:11:36.147Z",
+    "total": "18.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "Lero Gerardo",
+    "cliente_telefono": "44445555",
+    "rol_cliente": "Estudiante",
+    "vendedor": "recepcion",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 34,
+  "fields": {
+    "fecha": "2026-10-31T00:28:33.209Z",
+    "total": "12.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "Andre",
+    "cliente_telefono": "",
+    "rol_cliente": "Estudiante",
+    "vendedor": "recepcion",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 36,
+  "fields": {
+    "fecha": "2026-10-31T14:14:08.847Z",
+    "total": "5.00",
+    "metodo_pago": "QR / Transferencia",
+    "cliente_nombre": "mauricio",
+    "cliente_telefono": "75875079",
+    "rol_cliente": "Estudiante",
+    "vendedor": "recepcion",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 37,
+  "fields": {
+    "fecha": "2026-10-31T15:35:01.129Z",
+    "total": "12.00",
+    "metodo_pago": "Por cobrar al finalizar entreno",
+    "cliente_nombre": "muricio",
+    "cliente_telefono": "75875079",
+    "rol_cliente": "Estudiante",
+    "vendedor": "mauricio@gmail.com",
+    "estado_pago": "PENDIENTE"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 38,
+  "fields": {
+    "fecha": "2026-10-31T15:36:33.990Z",
+    "total": "12.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "Mauricio Alvarado",
+    "cliente_telefono": "77657362",
+    "rol_cliente": "Estudiante",
+    "vendedor": "mauricio@gmail.com",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 39,
+  "fields": {
+    "fecha": "2026-11-29T21:21:04.389Z",
+    "total": "12.00",
+    "metodo_pago": "Por cobrar al finalizar entreno",
+    "cliente_nombre": "Lero Gerardo",
+    "cliente_telefono": "75875079",
+    "rol_cliente": "Estudiante",
+    "vendedor": "recepcion55",
+    "estado_pago": "PENDIENTE"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 40,
+  "fields": {
+    "fecha": "2026-12-02T22:20:12.988Z",
+    "total": "240.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "Lero Gerardo",
+    "cliente_telefono": "75875079",
+    "rol_cliente": "Inscripción",
+    "vendedor": "mauricio@gmail.com",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 41,
+  "fields": {
+    "fecha": "2026-12-02T22:20:53.611Z",
+    "total": "240.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "MAURICIO ALVARADO",
+    "cliente_telefono": "75875079",
+    "rol_cliente": "Renovación",
+    "vendedor": "mauricio@gmail.com",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 42,
+  "fields": {
+    "fecha": "2026-12-02T22:22:44.932Z",
+    "total": "43.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "Lero Gerardo",
+    "cliente_telefono": "12414435",
+    "rol_cliente": "Estudiante",
+    "vendedor": "mauricio@gmail.com",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.venta",
+  "pk": 43,
+  "fields": {
+    "fecha": "2026-12-05T00:48:17.299Z",
+    "total": "240.00",
+    "metodo_pago": "Efectivo",
+    "cliente_nombre": "Lero Gerardo",
+    "cliente_telefono": "75875079",
+    "rol_cliente": "Renovación",
+    "vendedor": "recepcion123",
+    "estado_pago": "PAGADO"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 1,
+  "fields": {
+    "venta": 4,
+    "producto": 3,
+    "cantidad": 1,
+    "subtotal": "12.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 2,
+  "fields": {
+    "venta": 5,
+    "producto": 4,
+    "cantidad": 1,
+    "subtotal": "12.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 3,
+  "fields": {
+    "venta": 6,
+    "producto": 2,
+    "cantidad": 1,
+    "subtotal": "22.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 4,
+  "fields": {
+    "venta": 7,
+    "producto": 2,
+    "cantidad": 1,
+    "subtotal": "22.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 5,
+  "fields": {
+    "venta": 8,
+    "producto": 4,
+    "cantidad": 1,
+    "subtotal": "12.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 6,
+  "fields": {
+    "venta": 9,
+    "producto": 2,
+    "cantidad": 1,
+    "subtotal": "22.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 7,
+  "fields": {
+    "venta": 10,
+    "producto": 2,
+    "cantidad": 1,
+    "subtotal": "22.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 8,
+  "fields": {
+    "venta": 11,
+    "producto": 2,
+    "cantidad": 1,
+    "subtotal": "22.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 9,
+  "fields": {
+    "venta": 12,
+    "producto": 2,
+    "cantidad": 1,
+    "subtotal": "22.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 10,
+  "fields": {
+    "venta": 13,
+    "producto": 2,
+    "cantidad": 1,
+    "subtotal": "22.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 11,
+  "fields": {
+    "venta": 14,
+    "producto": 2,
+    "cantidad": 1,
+    "subtotal": "22.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 12,
+  "fields": {
+    "venta": 15,
+    "producto": 4,
+    "cantidad": 1,
+    "subtotal": "12.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 13,
+  "fields": {
+    "venta": 16,
+    "producto": 4,
+    "cantidad": 1,
+    "subtotal": "12.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 14,
+  "fields": {
+    "venta": 17,
+    "producto": 4,
+    "cantidad": 1,
+    "subtotal": "12.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 15,
+  "fields": {
+    "venta": 18,
+    "producto": 4,
+    "cantidad": 1,
+    "subtotal": "12.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 16,
+  "fields": {
+    "venta": 19,
+    "producto": 4,
+    "cantidad": 1,
+    "subtotal": "12.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 17,
+  "fields": {
+    "venta": 20,
+    "producto": 4,
+    "cantidad": 1,
+    "subtotal": "12.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 18,
+  "fields": {
+    "venta": 21,
+    "producto": 4,
+    "cantidad": 1,
+    "subtotal": "12.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 19,
+  "fields": {
+    "venta": 22,
+    "producto": 4,
+    "cantidad": 1,
+    "subtotal": "12.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 20,
+  "fields": {
+    "venta": 23,
+    "producto": 4,
+    "cantidad": 1,
+    "subtotal": "12.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 21,
+  "fields": {
+    "venta": 23,
+    "producto": 1,
+    "cantidad": 1,
+    "subtotal": "18.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 22,
+  "fields": {
+    "venta": 24,
+    "producto": 3,
+    "cantidad": 2,
+    "subtotal": "24.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 31,
+  "fields": {
+    "venta": 33,
+    "producto": 1,
+    "cantidad": 1,
+    "subtotal": "18.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 32,
+  "fields": {
+    "venta": 34,
+    "producto": 4,
+    "cantidad": 1,
+    "subtotal": "12.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 33,
+  "fields": {
+    "venta": 36,
+    "producto": 5,
+    "cantidad": 1,
+    "subtotal": "5.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 34,
+  "fields": {
+    "venta": 37,
+    "producto": 4,
+    "cantidad": 1,
+    "subtotal": "12.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 35,
+  "fields": {
+    "venta": 38,
+    "producto": 4,
+    "cantidad": 1,
+    "subtotal": "12.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 36,
+  "fields": {
+    "venta": 39,
+    "producto": 4,
+    "cantidad": 1,
+    "subtotal": "12.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 37,
+  "fields": {
+    "venta": 42,
+    "producto": 5,
+    "cantidad": 1,
+    "subtotal": "5.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 38,
+  "fields": {
+    "venta": 42,
+    "producto": 1,
+    "cantidad": 1,
+    "subtotal": "18.00"
+  }
+},
+{
+  "model": "core_db.detalleventa",
+  "pk": 39,
+  "fields": {
+    "venta": 42,
+    "producto": 6,
+    "cantidad": 1,
+    "subtotal": "20.00"
+  }
+},
+{
+  "model": "core_db.reporteequipo",
+  "pk": 1,
+  "fields": {
+    "equipo": "tatami",
+    "estado_danio": "leve",
+    "descripcion": "se encuentra en un estado casi malo",
+    "fecha_reporte": "2026-10-02T01:26:26.100Z"
+  }
+},
+{
+  "model": "core_db.reporteequipo",
+  "pk": 2,
+  "fields": {
+    "equipo": "saco",
+    "estado_danio": "leve",
+    "descripcion": "14",
+    "fecha_reporte": "2026-10-02T03:16:27.939Z"
+  }
+},
+{
+  "model": "core_db.reporteequipo",
+  "pk": 3,
+  "fields": {
+    "equipo": "saco",
+    "estado_danio": "leve",
+    "descripcion": "rompieron un saco a las 4pm",
+    "fecha_reporte": "2026-10-03T01:10:20.810Z"
+  }
+},
+{
+  "model": "core_db.reporteequipo",
+  "pk": 4,
+  "fields": {
+    "equipo": "tatami_grande",
+    "estado_danio": "critico",
+    "descripcion": "se fue a la mrd",
+    "fecha_reporte": "2026-10-03T14:49:17.673Z"
+  }
+},
+{
+  "model": "core_db.reporteequipo",
+  "pk": 5,
+  "fields": {
+    "equipo": "saco",
+    "estado_danio": "leve",
+    "descripcion": "DESGASTE EN EL SACA",
+    "fecha_reporte": "2026-10-03T16:23:05.012Z"
+  }
+},
+{
+  "model": "core_db.reporteequipo",
+  "pk": 6,
+  "fields": {
+    "equipo": "tatami_pequeno",
+    "estado_danio": "critico",
+    "descripcion": "kakakak",
+    "fecha_reporte": "2026-10-03T16:30:49.855Z"
+  }
+},
+{
+  "model": "core_db.reporteequipo",
+  "pk": 7,
+  "fields": {
+    "equipo": "Tatami Principal",
+    "estado_danio": "Crítico",
+    "descripcion": "guantes de box",
+    "fecha_reporte": "2026-10-14T02:48:03.914Z"
+  }
+},
+{
+  "model": "core_db.cierrecaja",
+  "pk": 1,
+  "fields": {
+    "fecha_cierre": "2026-09-30T15:21:33.239Z",
+    "total_ingresos": "3000.00",
+    "observaciones": "Cierre de turno sin novedades",
+    "estado": "Auditoría Pendiente"
+  }
+},
+{
+  "model": "core_db.cierrecaja",
+  "pk": 2,
+  "fields": {
+    "fecha_cierre": "2026-09-30T22:02:47.156Z",
+    "total_ingresos": "2000.00",
+    "observaciones": "Cierre de turno sin novedades",
+    "estado": "Verificado"
+  }
+},
+{
+  "model": "core_db.cierrecaja",
+  "pk": 3,
+  "fields": {
+    "fecha_cierre": "2026-10-03T00:44:50.686Z",
+    "total_ingresos": "2000.00",
+    "observaciones": "15",
+    "estado": "Auditoría Pendiente"
+  }
+},
+{
+  "model": "core_db.registroclase",
+  "pk": 1,
+  "fields": {
+    "coach": "mauricio@gmail.com",
+    "clase_impartida": "Kickboxing | Lu/Mie/Vie 9:00-10:15",
+    "total_asistentes": 34,
+    "fecha_registro": "2026-10-02T03:20:43.548Z"
+  }
+},
+{
+  "model": "core_db.registroclase",
+  "pk": 2,
+  "fields": {
+    "coach": "mauricio@gmail.com",
+    "clase_impartida": "Boxeo | Lu/Mie/Vie 16:30-18:00",
+    "total_asistentes": 35,
+    "fecha_registro": "2026-10-03T00:47:02.896Z"
+  }
+},
+{
+  "model": "core_db.registroclase",
+  "pk": 3,
+  "fields": {
+    "coach": "mauricio@gmail.com",
+    "clase_impartida": "Brazilian Jiujitsu | Lu/Mie/Vie 7:00-8:30 AM",
+    "total_asistentes": 14,
+    "fecha_registro": "2026-10-03T01:08:07.791Z"
+  }
+},
+{
+  "model": "core_db.registroclase",
+  "pk": 4,
+  "fields": {
+    "coach": "mauricio@gmail.com",
+    "clase_impartida": "Brazilian Jiujitsu | Lu/Mie/Vie 7:00-8:30 AM",
+    "total_asistentes": 50,
+    "fecha_registro": "2026-10-03T01:39:02.119Z"
+  }
+},
+{
+  "model": "core_db.registroclase",
+  "pk": 5,
+  "fields": {
+    "coach": "mauricio@gmail.com",
+    "clase_impartida": "MMA | Lu/Mie 18:00-19:30 (Competidores)",
+    "total_asistentes": 50,
+    "fecha_registro": "2026-10-03T14:48:36.038Z"
+  }
+},
+{
+  "model": "core_db.registroclase",
+  "pk": 6,
+  "fields": {
+    "coach": "mauricio@gmail.com",
+    "clase_impartida": "Brazilian Jiujitsu | Lu/Mie/Vie 7:00-8:30 AM",
+    "total_asistentes": 35,
+    "fecha_registro": "2026-10-03T16:22:16.530Z"
+  }
+},
+{
+  "model": "core_db.registroclase",
+  "pk": 7,
+  "fields": {
+    "coach": "recepcion123",
+    "clase_impartida": "Kickboxing | Lu/Mie/Vie 9:00-10:15",
+    "total_asistentes": 20,
+    "fecha_registro": "2026-10-14T02:47:36.910Z"
+  }
+},
+{
+  "model": "core_db.registroclase",
+  "pk": 8,
+  "fields": {
+    "coach": "recepcion123",
+    "clase_impartida": "Kickboxing | Mar/Jue 16:30-18:00",
+    "total_asistentes": 28,
+    "fecha_registro": "2026-10-14T02:47:52.758Z"
+  }
+},
+{
+  "model": "core_db.registroclase",
+  "pk": 9,
+  "fields": {
+    "coach": "recepcion123",
+    "clase_impartida": "Boxeo | Mar/Jue 19:30-20:45",
+    "total_asistentes": 20,
+    "fecha_registro": "2026-11-14T15:11:04.563Z"
+  }
+},
+{
+  "model": "core_db.registroclase",
+  "pk": 10,
+  "fields": {
+    "coach": "mauricio@gmail.com",
+    "clase_impartida": "MMA | Lu/Mie 18:00-19:30 (Competidores)",
+    "total_asistentes": 20,
+    "fecha_registro": "2026-12-02T22:22:13.224Z"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 1,
+  "fields": {
+    "fecha_hora": "2026-10-02T03:20:43.617Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Firma de Clase",
+    "modulo": "Tatami / Entrenamiento",
+    "detalle": "El coach registró 34 alumnos en la clase de Kickboxing | Lu/Mie/Vie 9:00-10:15.",
+    "estado": "Completado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 2,
+  "fields": {
+    "fecha_hora": "2026-10-02T03:23:34.431Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 3,
+  "fields": {
+    "fecha_hora": "2026-10-02T03:23:41.406Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 4,
+  "fields": {
+    "fecha_hora": "2026-10-02T03:23:49.173Z",
+    "usuario": "encargado",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 5,
+  "fields": {
+    "fecha_hora": "2026-10-03T00:39:10.624Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 6,
+  "fields": {
+    "fecha_hora": "2026-10-03T00:39:25.883Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 7,
+  "fields": {
+    "fecha_hora": "2026-10-03T00:39:51.153Z",
+    "usuario": "encargado",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 8,
+  "fields": {
+    "fecha_hora": "2026-10-03T00:44:50.778Z",
+    "usuario": "recepcion",
+    "operacion": "Cierre de Caja",
+    "modulo": "Recepción y Caja",
+    "detalle": "Arqueo declarado físico: Bs 2000. Observaciones: 15",
+    "estado": "Revisado y Firmado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 9,
+  "fields": {
+    "fecha_hora": "2026-10-03T00:45:49.456Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 10,
+  "fields": {
+    "fecha_hora": "2026-10-03T00:47:02.959Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Firma de Clase",
+    "modulo": "Tatami / Entrenamiento",
+    "detalle": "El coach registró 35 alumnos en la clase de Boxeo | Lu/Mie/Vie 16:30-18:00.",
+    "estado": "Completado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 11,
+  "fields": {
+    "fecha_hora": "2026-10-03T00:48:04.353Z",
+    "usuario": "admin",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 12,
+  "fields": {
+    "fecha_hora": "2026-10-03T00:57:15.912Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 13,
+  "fields": {
+    "fecha_hora": "2026-10-03T01:04:42.300Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 14,
+  "fields": {
+    "fecha_hora": "2026-10-03T01:08:07.950Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Firma de Clase",
+    "modulo": "Tatami / Entrenamiento",
+    "detalle": "El coach registró 14 alumnos en la clase de Brazilian Jiujitsu | Lu/Mie/Vie 7:00-8:30 AM.",
+    "estado": "Completado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 15,
+  "fields": {
+    "fecha_hora": "2026-10-03T01:10:20.875Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Reporte de Daño",
+    "modulo": "Mantenimiento",
+    "detalle": "Daño leve en saco: rompieron un saco a las 4pm",
+    "estado": "Revisado y Firmado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 16,
+  "fields": {
+    "fecha_hora": "2026-10-03T01:10:46.115Z",
+    "usuario": "encargado",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 17,
+  "fields": {
+    "fecha_hora": "2026-10-03T01:25:45.987Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 18,
+  "fields": {
+    "fecha_hora": "2026-10-03T01:32:13.688Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 19,
+  "fields": {
+    "fecha_hora": "2026-10-03T01:39:02.182Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Firma de Clase",
+    "modulo": "Tatami / Entrenamiento",
+    "detalle": "El coach registró 50 alumnos en la clase de Brazilian Jiujitsu | Lu/Mie/Vie 7:00-8:30 AM.",
+    "estado": "Completado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 20,
+  "fields": {
+    "fecha_hora": "2026-10-03T01:47:27.506Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 21,
+  "fields": {
+    "fecha_hora": "2026-10-03T14:21:18.845Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 22,
+  "fields": {
+    "fecha_hora": "2026-10-03T14:33:28.182Z",
+    "usuario": "encargado",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 23,
+  "fields": {
+    "fecha_hora": "2026-10-03T14:40:15.436Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 24,
+  "fields": {
+    "fecha_hora": "2026-10-03T14:41:53.321Z",
+    "usuario": "admin",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 25,
+  "fields": {
+    "fecha_hora": "2026-10-03T14:48:19.351Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 26,
+  "fields": {
+    "fecha_hora": "2026-10-03T14:48:36.088Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Firma de Clase",
+    "modulo": "Tatami / Entrenamiento",
+    "detalle": "El coach registró 50 alumnos en la clase de MMA | Lu/Mie 18:00-19:30 (Competidores).",
+    "estado": "Completado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 27,
+  "fields": {
+    "fecha_hora": "2026-10-03T14:49:17.725Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Reporte de Daño",
+    "modulo": "Mantenimiento",
+    "detalle": "Daño critico en tatami_grande: se fue a la mrd",
+    "estado": "Revisado y Firmado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 28,
+  "fields": {
+    "fecha_hora": "2026-10-03T15:21:07.915Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 29,
+  "fields": {
+    "fecha_hora": "2026-10-03T16:14:05.874Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 30,
+  "fields": {
+    "fecha_hora": "2026-10-03T16:16:17.082Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 31,
+  "fields": {
+    "fecha_hora": "2026-10-03T16:20:33.038Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 32,
+  "fields": {
+    "fecha_hora": "2026-10-03T16:22:16.599Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Firma de Clase",
+    "modulo": "Tatami / Entrenamiento",
+    "detalle": "El coach registró 35 alumnos en la clase de Brazilian Jiujitsu | Lu/Mie/Vie 7:00-8:30 AM.",
+    "estado": "Completado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 33,
+  "fields": {
+    "fecha_hora": "2026-10-03T16:23:05.061Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Reporte de Daño",
+    "modulo": "Mantenimiento",
+    "detalle": "Daño leve en saco: DESGASTE EN EL SACA",
+    "estado": "Revisado y Firmado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 34,
+  "fields": {
+    "fecha_hora": "2026-10-03T16:28:12.863Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 35,
+  "fields": {
+    "fecha_hora": "2026-10-03T16:30:13.994Z",
+    "usuario": "encargado",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 36,
+  "fields": {
+    "fecha_hora": "2026-10-03T16:30:41.364Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 37,
+  "fields": {
+    "fecha_hora": "2026-10-03T16:30:49.910Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Reporte de Daño",
+    "modulo": "Mantenimiento",
+    "detalle": "Daño critico en tatami_pequeno: kakakak",
+    "estado": "Revisado y Firmado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 38,
+  "fields": {
+    "fecha_hora": "2026-10-03T16:38:42.145Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 39,
+  "fields": {
+    "fecha_hora": "2026-10-11T21:04:14.001Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema mediante panel central.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 40,
+  "fields": {
+    "fecha_hora": "2026-10-11T21:04:29.381Z",
+    "usuario": "admin",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema mediante panel central.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 41,
+  "fields": {
+    "fecha_hora": "2026-10-11T21:04:41.556Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema mediante panel central.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 42,
+  "fields": {
+    "fecha_hora": "2026-10-11T21:48:30.159Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema mediante panel central.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 43,
+  "fields": {
+    "fecha_hora": "2026-10-12T02:32:32.296Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema mediante panel central.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 44,
+  "fields": {
+    "fecha_hora": "2026-10-12T03:20:27.904Z",
+    "usuario": "admin",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema mediante panel central.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 45,
+  "fields": {
+    "fecha_hora": "2026-10-12T03:20:54.263Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema mediante panel central.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 46,
+  "fields": {
+    "fecha_hora": "2026-10-12T03:41:01.843Z",
+    "usuario": "recepcion",
+    "operacion": "LOGIN",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 47,
+  "fields": {
+    "fecha_hora": "2026-10-12T03:41:01.904Z",
+    "usuario": "recepcion",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema mediante panel central.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 48,
+  "fields": {
+    "fecha_hora": "2026-10-12T03:42:19.351Z",
+    "usuario": "recepcion55",
+    "operacion": "LOGIN",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 49,
+  "fields": {
+    "fecha_hora": "2026-10-12T03:42:19.512Z",
+    "usuario": "recepcion55",
+    "operacion": "Inicio de Sesión",
+    "modulo": "Autenticación",
+    "detalle": "Ingreso autorizado al sistema mediante panel central.",
+    "estado": "Exitoso",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 50,
+  "fields": {
+    "fecha_hora": "2026-10-12T03:54:06.029Z",
+    "usuario": "recepcion55",
+    "operacion": "LOGIN",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 51,
+  "fields": {
+    "fecha_hora": "2026-10-13T14:45:22.177Z",
+    "usuario": "admin",
+    "operacion": "LOGIN",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 52,
+  "fields": {
+    "fecha_hora": "2026-10-13T14:56:59.464Z",
+    "usuario": "admin",
+    "operacion": "LOGOUT",
+    "modulo": "Autenticación",
+    "detalle": "Sesión finalizada / Ventana cerrada",
+    "estado": "Registrado",
+    "color": "gray"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 53,
+  "fields": {
+    "fecha_hora": "2026-10-13T15:20:18.349Z",
+    "usuario": "admin",
+    "operacion": "LOGIN",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 54,
+  "fields": {
+    "fecha_hora": "2026-10-13T15:21:46.605Z",
+    "usuario": "admin",
+    "operacion": "LOGIN",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 55,
+  "fields": {
+    "fecha_hora": "2026-10-13T17:52:56.234Z",
+    "usuario": "admin",
+    "operacion": "LOGIN",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 56,
+  "fields": {
+    "fecha_hora": "2026-10-13T17:53:41.357Z",
+    "usuario": "recepcion55",
+    "operacion": "LOGIN",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 57,
+  "fields": {
+    "fecha_hora": "2026-10-13T18:37:22.187Z",
+    "usuario": "admin",
+    "operacion": "LOGIN",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 58,
+  "fields": {
+    "fecha_hora": "2026-10-13T21:10:38.537Z",
+    "usuario": "admin",
+    "operacion": "LOGIN",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 59,
+  "fields": {
+    "fecha_hora": "2026-10-13T21:32:29.749Z",
+    "usuario": "recepcion55",
+    "operacion": "LOGIN",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 60,
+  "fields": {
+    "fecha_hora": "2026-10-13T21:35:44.067Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "LOGIN",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 61,
+  "fields": {
+    "fecha_hora": "2026-10-14T00:59:30.402Z",
+    "usuario": "admin",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 62,
+  "fields": {
+    "fecha_hora": "2026-10-14T00:59:38.416Z",
+    "usuario": "admin",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 63,
+  "fields": {
+    "fecha_hora": "2026-10-14T00:59:54.583Z",
+    "usuario": "recepcion55",
+    "operacion": "LOGIN (ADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol ADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 64,
+  "fields": {
+    "fecha_hora": "2026-10-14T01:03:22.008Z",
+    "usuario": "admin",
+    "operacion": "ACTUALIZACION USUARIO",
+    "modulo": "Personal",
+    "detalle": "Usuario ID 5 actualizado: {'activo': False}",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 65,
+  "fields": {
+    "fecha_hora": "2026-10-14T01:06:02.845Z",
+    "usuario": "miguelch",
+    "operacion": "LOGIN (RECEPCION)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCION",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 66,
+  "fields": {
+    "fecha_hora": "2026-10-14T01:06:21.277Z",
+    "usuario": "recepcion",
+    "operacion": "LOGIN (RECEPCIONISTA)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCIONISTA",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 67,
+  "fields": {
+    "fecha_hora": "2026-10-14T01:06:46.231Z",
+    "usuario": "miguelch",
+    "operacion": "LOGIN (RECEPCION)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCION",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 68,
+  "fields": {
+    "fecha_hora": "2026-10-14T01:07:08.070Z",
+    "usuario": "admin",
+    "operacion": "CREACION USUARIO",
+    "modulo": "Personal",
+    "detalle": "Nuevo personal registrado: recepcion123 con rol RECEPCION",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 69,
+  "fields": {
+    "fecha_hora": "2026-10-14T01:07:48.732Z",
+    "usuario": "recepcion123",
+    "operacion": "LOGIN (RECEPCION)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCION",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 70,
+  "fields": {
+    "fecha_hora": "2026-10-14T01:37:31.613Z",
+    "usuario": "recepcion123",
+    "operacion": "Inscripción Alumno (RECEPCION)",
+    "modulo": "Recepción",
+    "detalle": "Nuevo atleta inscrito: Mauricio Alvarado (CI: 12341121) - Kickboxing",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 71,
+  "fields": {
+    "fecha_hora": "2026-10-14T01:39:39.324Z",
+    "usuario": "recepcion123",
+    "operacion": "Pase Diario / Open Mat (RECEPCION)",
+    "modulo": "Recepción / Caja",
+    "detalle": "Visitante: carlos (CI: 99988878) - Academia: Mizu - Pago: Bs 30",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 72,
+  "fields": {
+    "fecha_hora": "2026-10-14T01:42:39.258Z",
+    "usuario": "recepcion123",
+    "operacion": "Pase Diario / Open Mat (RECEPCION)",
+    "modulo": "Recepción / Caja",
+    "detalle": "Visitante: lalalor (CI: 99977755) - Academia: japan - Pago: Bs 30",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 73,
+  "fields": {
+    "fecha_hora": "2026-10-14T01:59:27.423Z",
+    "usuario": "recepcion123",
+    "operacion": "Ingreso Torniquete (RECEPCION)",
+    "modulo": "Control de Acceso",
+    "detalle": "Acceso permitido a MAURICIO ALVARADO (CI: 14415523)",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 74,
+  "fields": {
+    "fecha_hora": "2026-10-14T02:01:21.444Z",
+    "usuario": "recepcion123",
+    "operacion": "Inscripcion Alumno (RECEPCION)",
+    "modulo": "Recepcion",
+    "detalle": "Nuevo atleta inscrito: carlos kajla (CI: 55651723) - MMA",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 75,
+  "fields": {
+    "fecha_hora": "2026-10-14T02:31:06.154Z",
+    "usuario": "recepcion123",
+    "operacion": "Inscripcion Alumno (RECEPCION)",
+    "modulo": "Recepcion",
+    "detalle": "Nuevo atleta inscrito: Lero Gerardo (CI: 12332141) - Kickboxing",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 76,
+  "fields": {
+    "fecha_hora": "2026-10-14T02:31:26.334Z",
+    "usuario": "recepcion123",
+    "operacion": "Renovacion Membresia (RECEPCION)",
+    "modulo": "Caja / Recepcion",
+    "detalle": "Renovacion de Lero Gerardo (CI: 12332141) Bs 350.0",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 77,
+  "fields": {
+    "fecha_hora": "2026-10-14T02:41:13.671Z",
+    "usuario": "admin",
+    "operacion": "CREACION USUARIO (ADMIN)",
+    "modulo": "Personal",
+    "detalle": "Nuevo personal registrado: couch77 con rol COACH",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 78,
+  "fields": {
+    "fecha_hora": "2026-10-14T02:42:07.521Z",
+    "usuario": "admin",
+    "operacion": "ACTUALIZACION USUARIO (ADMIN)",
+    "modulo": "Personal",
+    "detalle": "Usuario ID 5 actualizado: {'activo': True}",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 79,
+  "fields": {
+    "fecha_hora": "2026-10-14T02:47:29.809Z",
+    "usuario": "recepcion123",
+    "operacion": "Inicio de Clase (RECEPCION)",
+    "modulo": "Tatami / Entrenamiento",
+    "detalle": "El entrenador inició sesión de clase en tatami.",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 80,
+  "fields": {
+    "fecha_hora": "2026-10-14T02:47:36.914Z",
+    "usuario": "recepcion123",
+    "operacion": "Firma de Clase (COACH)",
+    "modulo": "Tatami",
+    "detalle": "Clase: Kickboxing | Lu/Mie/Vie 9:00-10:15 (20 alumnos)",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 81,
+  "fields": {
+    "fecha_hora": "2026-10-14T02:47:45.658Z",
+    "usuario": "recepcion123",
+    "operacion": "Inicio de Clase (RECEPCION)",
+    "modulo": "Tatami / Entrenamiento",
+    "detalle": "El entrenador inició sesión de clase en tatami.",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 82,
+  "fields": {
+    "fecha_hora": "2026-10-14T02:47:52.761Z",
+    "usuario": "recepcion123",
+    "operacion": "Firma de Clase (COACH)",
+    "modulo": "Tatami",
+    "detalle": "Clase: Kickboxing | Mar/Jue 16:30-18:00 (28 alumnos)",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 83,
+  "fields": {
+    "fecha_hora": "2026-10-14T02:48:03.917Z",
+    "usuario": "recepcion123",
+    "operacion": "Reporte de Dano (RECEPCION)",
+    "modulo": "Mantenimiento",
+    "detalle": "Tatami Principal (Crítico): guantes de box",
+    "estado": "Pendiente",
+    "color": "orange"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 84,
+  "fields": {
+    "fecha_hora": "2026-10-17T00:42:21.589Z",
+    "usuario": "recepcion123",
+    "operacion": "LOGIN (RECEPCION)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCION",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 85,
+  "fields": {
+    "fecha_hora": "2026-10-17T00:42:53.672Z",
+    "usuario": "admin",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 86,
+  "fields": {
+    "fecha_hora": "2026-10-17T00:43:11.651Z",
+    "usuario": "encargado",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 87,
+  "fields": {
+    "fecha_hora": "2026-10-17T02:54:11.978Z",
+    "usuario": "admin",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 88,
+  "fields": {
+    "fecha_hora": "2026-10-17T02:57:58.076Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Barra proteica chocolate x1 - Bs 12.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 89,
+  "fields": {
+    "fecha_hora": "2026-10-17T02:57:59.265Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Barra proteica frutilla x1 - Bs 12.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 90,
+  "fields": {
+    "fecha_hora": "2026-10-17T02:57:59.944Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Monster Energy 473ml x1 - Bs 22.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 91,
+  "fields": {
+    "fecha_hora": "2026-10-17T02:58:00.515Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Monster Energy 473ml x1 - Bs 22.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 92,
+  "fields": {
+    "fecha_hora": "2026-10-17T02:58:03.523Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Barra proteica frutilla x1 - Bs 12.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 93,
+  "fields": {
+    "fecha_hora": "2026-10-17T02:58:04.623Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Monster Energy 473ml x1 - Bs 22.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 94,
+  "fields": {
+    "fecha_hora": "2026-10-17T02:58:04.822Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Monster Energy 473ml x1 - Bs 22.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 95,
+  "fields": {
+    "fecha_hora": "2026-10-17T02:58:05.175Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Monster Energy 473ml x1 - Bs 22.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 96,
+  "fields": {
+    "fecha_hora": "2026-10-17T02:58:05.775Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Monster Energy 473ml x1 - Bs 22.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 97,
+  "fields": {
+    "fecha_hora": "2026-10-17T02:58:10.641Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Monster Energy 473ml x1 - Bs 22.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 98,
+  "fields": {
+    "fecha_hora": "2026-10-17T02:58:12.478Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Monster Energy 473ml x1 - Bs 22.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 99,
+  "fields": {
+    "fecha_hora": "2026-10-17T14:45:34.714Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Barra proteica frutilla x1 - Bs 12.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 100,
+  "fields": {
+    "fecha_hora": "2026-10-17T14:45:34.819Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Barra proteica frutilla x1 - Bs 12.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 101,
+  "fields": {
+    "fecha_hora": "2026-10-17T14:45:34.875Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Barra proteica frutilla x1 - Bs 12.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 102,
+  "fields": {
+    "fecha_hora": "2026-10-17T14:45:35.925Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Barra proteica frutilla x1 - Bs 12.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 103,
+  "fields": {
+    "fecha_hora": "2026-10-17T14:45:36.485Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Barra proteica frutilla x1 - Bs 12.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 104,
+  "fields": {
+    "fecha_hora": "2026-10-17T14:45:37.048Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Barra proteica frutilla x1 - Bs 12.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 105,
+  "fields": {
+    "fecha_hora": "2026-10-17T14:45:37.809Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Barra proteica frutilla x1 - Bs 12.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 106,
+  "fields": {
+    "fecha_hora": "2026-10-17T14:45:38.511Z",
+    "usuario": "admin",
+    "operacion": "Venta de Producto (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Barra proteica frutilla x1 - Bs 12.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 107,
+  "fields": {
+    "fecha_hora": "2026-10-30T19:25:26.941Z",
+    "usuario": "admin",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 108,
+  "fields": {
+    "fecha_hora": "2026-10-30T19:26:59.084Z",
+    "usuario": "admin",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 109,
+  "fields": {
+    "fecha_hora": "2026-10-30T19:27:22.387Z",
+    "usuario": "encargado",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 110,
+  "fields": {
+    "fecha_hora": "2026-10-30T19:27:54.191Z",
+    "usuario": "encargado",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 111,
+  "fields": {
+    "fecha_hora": "2026-10-30T19:28:42.413Z",
+    "usuario": "recepcion55",
+    "operacion": "LOGIN (ADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol ADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 112,
+  "fields": {
+    "fecha_hora": "2026-10-30T19:29:14.872Z",
+    "usuario": "admin",
+    "operacion": "CREACION USUARIO (ADMIN)",
+    "modulo": "Personal",
+    "detalle": "Nuevo personal registrado: andrecarck12@gmail.com con rol COACH",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 113,
+  "fields": {
+    "fecha_hora": "2026-10-30T19:29:49.796Z",
+    "usuario": "recepcion55",
+    "operacion": "Venta de Productos (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Barra proteica frutilla x1, Red Bull 250ml x1 - Bs 30.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 114,
+  "fields": {
+    "fecha_hora": "2026-10-30T19:30:12.177Z",
+    "usuario": "recepcion55",
+    "operacion": "Venta de Productos (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Barra proteica chocolate x2 - Bs 24.00",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 115,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:12:57.988Z",
+    "usuario": "Mauricio",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 116,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:12:58.910Z",
+    "usuario": "admin",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 117,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:12:59.830Z",
+    "usuario": "admin1",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 118,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:13:00.755Z",
+    "usuario": "couch77",
+    "operacion": "LOGIN (COACH)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol COACH",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 119,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:13:01.686Z",
+    "usuario": "encargado",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 120,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:13:02.664Z",
+    "usuario": "entrenador",
+    "operacion": "LOGIN (ENCARGADO_TIENDA)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol ENCARGADO_TIENDA",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 121,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:13:03.591Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "LOGIN (COACH)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol COACH",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 122,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:13:04.542Z",
+    "usuario": "miguelch",
+    "operacion": "LOGIN (RECEPCION)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCION",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 123,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:13:05.471Z",
+    "usuario": "recepcion",
+    "operacion": "LOGIN (RECEPCIONISTA)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCIONISTA",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 124,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:13:06.429Z",
+    "usuario": "recepcion123",
+    "operacion": "LOGIN (RECEPCION)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCION",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 125,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:13:07.364Z",
+    "usuario": "recepcion55",
+    "operacion": "LOGIN (ADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol ADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 126,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:13:08.289Z",
+    "usuario": "recepcionista55",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 127,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:13:42.134Z",
+    "usuario": "admin",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 128,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:14:05.213Z",
+    "usuario": "recepcion55",
+    "operacion": "LOGIN (ADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol ADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 129,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:14:26.892Z",
+    "usuario": "recepcion",
+    "operacion": "LOGIN (RECEPCIONISTA)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCIONISTA",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 130,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:15:07.926Z",
+    "usuario": "entrenador",
+    "operacion": "LOGIN (ENCARGADO_TIENDA)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol ENCARGADO_TIENDA",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 131,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:15:22.221Z",
+    "usuario": "recepcion",
+    "operacion": "LOGIN (RECEPCIONISTA)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCIONISTA",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 132,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:17:46.792Z",
+    "usuario": "Mauricio",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 133,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:17:48.522Z",
+    "usuario": "admin",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 134,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:17:50.475Z",
+    "usuario": "admin1",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 135,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:17:52.370Z",
+    "usuario": "couch77",
+    "operacion": "LOGIN (COACH)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol COACH",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 136,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:17:54.258Z",
+    "usuario": "encargado",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 137,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:17:57.162Z",
+    "usuario": "entrenador",
+    "operacion": "LOGIN (ENCARGADO_TIENDA)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol ENCARGADO_TIENDA",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 138,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:17:58.222Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "LOGIN (COACH)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol COACH",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 139,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:17:59.226Z",
+    "usuario": "miguelch",
+    "operacion": "LOGIN (RECEPCION)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCION",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 140,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:18:00.285Z",
+    "usuario": "recepcion",
+    "operacion": "LOGIN (RECEPCIONISTA)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCIONISTA",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 141,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:18:01.223Z",
+    "usuario": "recepcion123",
+    "operacion": "LOGIN (RECEPCION)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCION",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 142,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:18:02.142Z",
+    "usuario": "recepcion55",
+    "operacion": "LOGIN (ADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol ADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 143,
+  "fields": {
+    "fecha_hora": "2026-10-30T21:18:03.063Z",
+    "usuario": "recepcionista55",
+    "operacion": "LOGIN (SUPERADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol SUPERADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 152,
+  "fields": {
+    "fecha_hora": "2026-10-31T00:11:36.153Z",
+    "usuario": "recepcion",
+    "operacion": "Venta de Productos (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Red Bull 250ml x1 - Bs 18.00 - Cliente: Lero Gerardo - Pago: Por cobrar al finalizar entreno (PENDIENTE)",
+    "estado": "Registrado",
+    "color": "orange"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 153,
+  "fields": {
+    "fecha_hora": "2026-10-31T00:11:36.186Z",
+    "usuario": "recepcion",
+    "operacion": "Venta Kiosko / Tienda (RECEPCIONISTA)",
+    "modulo": "Tienda POS",
+    "detalle": "Cliente: Lero Gerardo (Estudiante) - Red Bull 250ml (x1) - Total: Bs 18 (Por cobrar al finalizar entreno)",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 154,
+  "fields": {
+    "fecha_hora": "2026-10-31T00:28:33.214Z",
+    "usuario": "recepcion",
+    "operacion": "Venta de Productos (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Barra proteica frutilla x1 - Bs 12.00 - Cliente: Andre - Pago: Por cobrar al finalizar entreno (PENDIENTE)",
+    "estado": "Registrado",
+    "color": "orange"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 155,
+  "fields": {
+    "fecha_hora": "2026-10-31T00:28:33.278Z",
+    "usuario": "recepcion",
+    "operacion": "Venta Kiosko / Tienda (RECEPCIONISTA)",
+    "modulo": "Tienda POS",
+    "detalle": "Cliente: Andre (Estudiante) - Barra proteica frutilla (x1) - Total: Bs 12 (Por cobrar al finalizar entreno)",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 157,
+  "fields": {
+    "fecha_hora": "2026-10-31T00:33:22.996Z",
+    "usuario": "recepcion",
+    "operacion": "Pago de Venta (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Venta TKT-034 pagada por Efectivo",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 158,
+  "fields": {
+    "fecha_hora": "2026-10-31T00:33:25.636Z",
+    "usuario": "recepcion",
+    "operacion": "Pago de Venta (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Venta TKT-033 pagada por Efectivo",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 159,
+  "fields": {
+    "fecha_hora": "2026-10-31T14:13:42.075Z",
+    "usuario": "recepcion",
+    "operacion": "Creacion de Producto (RECEPCIONISTA)",
+    "modulo": "Tienda POS",
+    "detalle": "Nuevo producto registrado: Lapiz (Indumentaria Kombat) - Bs 5 - Stock inicial: 10",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 160,
+  "fields": {
+    "fecha_hora": "2026-10-31T14:14:08.857Z",
+    "usuario": "recepcion",
+    "operacion": "Venta de Productos (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Lapiz x1 - Bs 5.00 - Cliente: mauricio - Pago: Por cobrar al finalizar entreno (PENDIENTE)",
+    "estado": "Registrado",
+    "color": "orange"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 161,
+  "fields": {
+    "fecha_hora": "2026-10-31T14:14:08.889Z",
+    "usuario": "recepcion",
+    "operacion": "Venta Kiosko / Tienda (RECEPCIONISTA)",
+    "modulo": "Tienda POS",
+    "detalle": "Cliente: mauricio (Estudiante) - Lapiz (x1) - Total: Bs 5 (Por cobrar al finalizar entreno)",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 162,
+  "fields": {
+    "fecha_hora": "2026-10-31T14:15:53.583Z",
+    "usuario": "recepcion",
+    "operacion": "Pago de Venta (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Venta TKT-036 pagada por QR / Transferencia",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 163,
+  "fields": {
+    "fecha_hora": "2026-10-31T14:25:34.395Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "LOGIN (COACH)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol COACH",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 164,
+  "fields": {
+    "fecha_hora": "2026-10-31T15:35:01.135Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Venta de Productos (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Barra proteica frutilla x1 - Bs 12.00 - Cliente: muricio - Pago: Por cobrar al finalizar entreno (PENDIENTE)",
+    "estado": "Registrado",
+    "color": "orange"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 165,
+  "fields": {
+    "fecha_hora": "2026-10-31T15:35:01.168Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Venta Kiosko / Tienda (COACH)",
+    "modulo": "Tienda POS",
+    "detalle": "Cliente: muricio (Estudiante) - Barra proteica frutilla (x1) - Total: Bs 12 (Por cobrar al finalizar entreno)",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 166,
+  "fields": {
+    "fecha_hora": "2026-10-31T15:36:33.997Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Venta de Productos (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Barra proteica frutilla x1 - Bs 12.00 - Cliente: Mauricio Alvarado - Pago: Por cobrar al finalizar entreno (PENDIENTE)",
+    "estado": "Registrado",
+    "color": "orange"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 167,
+  "fields": {
+    "fecha_hora": "2026-10-31T15:36:34.128Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Venta Kiosko / Tienda (COACH)",
+    "modulo": "Tienda POS",
+    "detalle": "Cliente: Mauricio Alvarado (Estudiante) - Barra proteica frutilla (x1) - Total: Bs 12 (Por cobrar al finalizar entreno)",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 168,
+  "fields": {
+    "fecha_hora": "2026-10-31T15:37:54.673Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Pago de Venta (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Venta TKT-038 pagada por Efectivo",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 169,
+  "fields": {
+    "fecha_hora": "2026-10-31T15:39:00.158Z",
+    "usuario": "recepcion123",
+    "operacion": "LOGIN (RECEPCION)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCION",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 170,
+  "fields": {
+    "fecha_hora": "2026-11-08T18:50:27.607Z",
+    "usuario": "recepcion55",
+    "operacion": "LOGIN (ADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol ADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 171,
+  "fields": {
+    "fecha_hora": "2026-11-08T19:02:59.058Z",
+    "usuario": "recepcion55",
+    "operacion": "Creacion de Producto (ADMIN)",
+    "modulo": "Tienda POS",
+    "detalle": "Nuevo producto registrado: papay (Suplementos y Barras) - Bs 20 - Stock inicial: 10",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 172,
+  "fields": {
+    "fecha_hora": "2026-11-09T02:26:08.848Z",
+    "usuario": "recepcion123",
+    "operacion": "LOGIN (RECEPCION)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCION",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 173,
+  "fields": {
+    "fecha_hora": "2026-11-14T14:14:58.264Z",
+    "usuario": "recepcion55",
+    "operacion": "LOGIN (ADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol ADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 174,
+  "fields": {
+    "fecha_hora": "2026-11-14T14:15:13.109Z",
+    "usuario": "recepcion123",
+    "operacion": "LOGIN (RECEPCION)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCION",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 175,
+  "fields": {
+    "fecha_hora": "2026-11-14T14:15:53.582Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "LOGIN (COACH)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol COACH",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 176,
+  "fields": {
+    "fecha_hora": "2026-11-14T14:40:27.508Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Inscripcion Alumno (COACH)",
+    "modulo": "Recepcion",
+    "detalle": "Nuevo atleta inscrito: ronal perez (CI: 12420412) - MMA",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 177,
+  "fields": {
+    "fecha_hora": "2026-11-14T14:57:35.084Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Inscripcion Alumno (COACH)",
+    "modulo": "Recepcion",
+    "detalle": "Nuevo atleta inscrito: matio niggaas (CI: 1552365) - Kickboxing",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 178,
+  "fields": {
+    "fecha_hora": "2026-11-14T15:07:00.574Z",
+    "usuario": "recepcion123",
+    "operacion": "LOGIN (RECEPCION)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCION",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 179,
+  "fields": {
+    "fecha_hora": "2026-11-14T15:07:36.284Z",
+    "usuario": "recepcion123",
+    "operacion": "Inscripcion Alumno (RECEPCION)",
+    "modulo": "Recepcion",
+    "detalle": "Nuevo atleta inscrito: ronald gutierrez (CI: 14415523) - MMA",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 180,
+  "fields": {
+    "fecha_hora": "2026-11-14T15:10:30.398Z",
+    "usuario": "recepcion123",
+    "operacion": "Inicio de Clase (RECEPCION)",
+    "modulo": "Tatami / Entrenamiento",
+    "detalle": "El entrenador inició sesión de clase en tatami.",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 181,
+  "fields": {
+    "fecha_hora": "2026-11-14T15:11:04.581Z",
+    "usuario": "recepcion123",
+    "operacion": "Firma de Clase (COACH)",
+    "modulo": "Tatami",
+    "detalle": "Clase: Boxeo | Mar/Jue 19:30-20:45 (20 alumnos)",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 182,
+  "fields": {
+    "fecha_hora": "2026-11-14T15:11:25.055Z",
+    "usuario": "recepcion123",
+    "operacion": "Inicio de Clase (RECEPCION)",
+    "modulo": "Tatami / Entrenamiento",
+    "detalle": "El entrenador inició sesión de clase en tatami.",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 183,
+  "fields": {
+    "fecha_hora": "2026-11-14T15:14:30.953Z",
+    "usuario": "admin",
+    "operacion": "ACTUALIZACION USUARIO (ADMIN)",
+    "modulo": "Personal",
+    "detalle": "Usuario ID 3 actualizado: {'activo': False}",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 184,
+  "fields": {
+    "fecha_hora": "2026-11-29T00:43:44.048Z",
+    "usuario": "recepcion123",
+    "operacion": "LOGIN (RECEPCION)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCION",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 185,
+  "fields": {
+    "fecha_hora": "2026-11-29T00:44:07.209Z",
+    "usuario": "recepcion123",
+    "operacion": "Inscripcion Alumno (RECEPCION)",
+    "modulo": "Recepcion",
+    "detalle": "Nuevo atleta inscrito: Lero Gerardo (CI: 33356121) - MMA",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 186,
+  "fields": {
+    "fecha_hora": "2026-11-29T00:47:51.151Z",
+    "usuario": "recepcion123",
+    "operacion": "Inscripcion Alumno (RECEPCION)",
+    "modulo": "Recepcion",
+    "detalle": "Nuevo atleta inscrito: MAURICIO ALVARADO (CI: 14415523) - MMA",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 187,
+  "fields": {
+    "fecha_hora": "2026-11-29T01:21:42.771Z",
+    "usuario": "recepcion123",
+    "operacion": "Inscripcion Alumno (RECEPCION)",
+    "modulo": "Recepcion",
+    "detalle": "Nuevo atleta inscrito: Lero Gerardo (CI: 11112223) - Kickboxing",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 188,
+  "fields": {
+    "fecha_hora": "2026-11-29T01:29:53.792Z",
+    "usuario": "recepcion123",
+    "operacion": "Inscripcion Alumno (RECEPCION)",
+    "modulo": "Recepcion",
+    "detalle": "Nuevo atleta inscrito: Lero Gerardo (CI: 14415523) - Jiu Jitsu",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 189,
+  "fields": {
+    "fecha_hora": "2026-11-29T01:34:19.556Z",
+    "usuario": "recepcion123",
+    "operacion": "Inscripcion Alumno (RECEPCION)",
+    "modulo": "Recepcion",
+    "detalle": "Nuevo atleta inscrito: Lero Gerardo (CI: 14415523) - MMA",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 190,
+  "fields": {
+    "fecha_hora": "2026-11-29T01:39:21.578Z",
+    "usuario": "recepcion123",
+    "operacion": "Inscripcion Alumno (RECEPCION)",
+    "modulo": "Recepcion",
+    "detalle": "Nuevo atleta inscrito: Lero Gerardo (CI: 112312312) - MMA",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 191,
+  "fields": {
+    "fecha_hora": "2026-11-29T01:40:02.525Z",
+    "usuario": "recepcion123",
+    "operacion": "Inscripcion Alumno (RECEPCION)",
+    "modulo": "Recepcion",
+    "detalle": "Nuevo atleta inscrito: Lero Gerardo (CI: 42321241) - MMA",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 192,
+  "fields": {
+    "fecha_hora": "2026-11-29T18:56:33.728Z",
+    "usuario": "recepcion123",
+    "operacion": "LOGIN (RECEPCION)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCION",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 193,
+  "fields": {
+    "fecha_hora": "2026-11-29T19:08:10.587Z",
+    "usuario": "recepcion123",
+    "operacion": "Inscripcion Alumno (RECEPCION)",
+    "modulo": "Recepcion",
+    "detalle": "Nuevo atleta inscrito: Lero Gerardo (CI: 14415523) - Jiu Jitsu",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 194,
+  "fields": {
+    "fecha_hora": "2026-11-29T20:56:42.309Z",
+    "usuario": "recepcion123",
+    "operacion": "LOGIN (RECEPCION)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCION",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 195,
+  "fields": {
+    "fecha_hora": "2026-11-29T21:19:02.417Z",
+    "usuario": "recepcion55",
+    "operacion": "LOGIN (ADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol ADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 196,
+  "fields": {
+    "fecha_hora": "2026-11-29T21:21:04.397Z",
+    "usuario": "recepcion55",
+    "operacion": "Venta de Productos (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Barra proteica frutilla x1 - Bs 12.00 - Cliente: Lero Gerardo - Pago: Por cobrar al finalizar entreno (PENDIENTE)",
+    "estado": "Registrado",
+    "color": "orange"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 197,
+  "fields": {
+    "fecha_hora": "2026-11-29T21:21:04.438Z",
+    "usuario": "recepcion55",
+    "operacion": "Venta Kiosko / Tienda (ADMIN)",
+    "modulo": "Tienda POS",
+    "detalle": "Cliente: Lero Gerardo (Estudiante) - Barra proteica frutilla (x1) - Total: Bs 12 (Por cobrar al finalizar entreno)",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 198,
+  "fields": {
+    "fecha_hora": "2026-12-02T21:28:01.644Z",
+    "usuario": "recepcion55",
+    "operacion": "LOGIN (ADMIN)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol ADMIN",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 199,
+  "fields": {
+    "fecha_hora": "2026-12-02T21:28:09.813Z",
+    "usuario": "recepcion123",
+    "operacion": "LOGIN (RECEPCION)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCION",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 200,
+  "fields": {
+    "fecha_hora": "2026-12-02T21:28:19.602Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "LOGIN (COACH)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol COACH",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 201,
+  "fields": {
+    "fecha_hora": "2026-12-02T22:20:13.129Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Inscripcion Alumno (COACH)",
+    "modulo": "Recepcion",
+    "detalle": "Nuevo atleta inscrito: Lero Gerardo (CI: 14415523) - Open Mat",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 202,
+  "fields": {
+    "fecha_hora": "2026-12-02T22:20:53.614Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Renovacion Membresia (RECEPCION)",
+    "modulo": "Caja / Recepcion",
+    "detalle": "Renovacion de MAURICIO ALVARADO (CI: 88888888) Bs 240.0",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 203,
+  "fields": {
+    "fecha_hora": "2026-12-02T22:22:01.201Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Inicio de Clase (COACH)",
+    "modulo": "Tatami / Entrenamiento",
+    "detalle": "El entrenador inició sesión de clase en tatami.",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 204,
+  "fields": {
+    "fecha_hora": "2026-12-02T22:22:13.241Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Firma de Clase (COACH)",
+    "modulo": "Tatami",
+    "detalle": "Clase: MMA | Lu/Mie 18:00-19:30 (Competidores) (20 alumnos)",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 205,
+  "fields": {
+    "fecha_hora": "2026-12-02T22:22:44.943Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Venta de Productos (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Lapiz x1, Red Bull 250ml x1, papay x1 - Bs 43.00 - Cliente: Lero Gerardo - Pago: Por cobrar al finalizar entreno (PENDIENTE)",
+    "estado": "Registrado",
+    "color": "orange"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 206,
+  "fields": {
+    "fecha_hora": "2026-12-02T22:22:45.063Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Venta Kiosko / Tienda (COACH)",
+    "modulo": "Tienda POS",
+    "detalle": "Cliente: Lero Gerardo (Estudiante) - Lapiz (x1), Red Bull 250ml (x1), papay (x1) - Total: Bs 43 (Por cobrar al finalizar entreno)",
+    "estado": "Registrado",
+    "color": "blue"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 207,
+  "fields": {
+    "fecha_hora": "2026-12-02T22:22:54.490Z",
+    "usuario": "mauricio@gmail.com",
+    "operacion": "Pago de Venta (TIENDA)",
+    "modulo": "Tienda",
+    "detalle": "Venta TKT-042 pagada por Efectivo",
+    "estado": "Registrado",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 208,
+  "fields": {
+    "fecha_hora": "2026-12-05T00:47:44.336Z",
+    "usuario": "recepcion123",
+    "operacion": "LOGIN (RECEPCION)",
+    "modulo": "Autenticación",
+    "detalle": "Inicio de sesión exitoso con rol RECEPCION",
+    "estado": "Activo",
+    "color": "green"
+  }
+},
+{
+  "model": "core_db.bitacora",
+  "pk": 209,
+  "fields": {
+    "fecha_hora": "2026-12-05T00:48:17.302Z",
+    "usuario": "recepcion123",
+    "operacion": "Renovacion Membresia (RECEPCION)",
+    "modulo": "Caja / Recepcion",
+    "detalle": "Renovacion de Lero Gerardo (CI: 14415523) Bs 240.0",
+    "estado": "Registrado",
+    "color": "green"
+  }
+}
+]

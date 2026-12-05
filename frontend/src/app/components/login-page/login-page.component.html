@@ -1,16 +1,16 @@
 <div class="fondo-oscuro">
   <audio
-    #audioIntro
-    src="/intro-login.mpeg"
+    #audioVoz
+    src="/kombat_audio.mp3"
     preload="auto"
-    (canplay)="iniciarAnimacionSincronizada()"
   ></audio>
+
   <div class="tarjeta-login">
 
     <div class="seccion-formulario">
       <div class="contenido-formulario" [class.formulario-oculto]="faseIntro !== 'retrocediendo' && faseIntro !== 'terminada'">
 
-        <div class="encabezado-logo">
+        <div class="encabezado-logo" [class.comercial-activo]="mostrarTituloComercial">
           <h1 class="titulo-login">KOMBAT<br>MANAGER</h1>
           <img src="/kombat_managerpp.jpg" alt="Logo" class="logo-pequeno">
         </div>
@@ -66,7 +66,6 @@
     [class.desvanecer]="faseIntro === 'retrocediendo'"
   ></div>
 
-  <!-- Moe animado frame por frame (sale del lado derecho, golpea y vuelve a su sitio) -->
   <div
     class="intro-moe-posicion"
     [class.retrocediendo]="faseIntro === 'retrocediendo'"
@@ -94,26 +93,22 @@
     </div>
   </div>
 
-  <!-- Grietas progresivas (golpes 1, 2 y 3) -->
   <svg
     class="intro-grietas-svg"
     [class.desvanecer-vidrio]="faseIntro === 'retrocediendo'"
     viewBox="0 0 1920 1080"
     preserveAspectRatio="xMidYMid slice"
   >
-    <!-- Etapa 1: Primer impacto (centro-izquierda) -->
     <g *ngIf="etapaGrieta >= 1" class="grieta-grupo">
       <path d="M740,510 L650,430 L560,410 M740,510 L615,545 L510,590 M740,510 L765,390 L820,310 M740,510 L835,560 L900,625 M740,510 L700,630 L645,730" />
       <path d="M685,462 L755,442 L795,535 L715,580 Z" class="grieta-fina" />
     </g>
 
-    <!-- Etapa 2: Segundo impacto (centro-derecha y conexión) -->
     <g *ngIf="etapaGrieta >= 2" class="grieta-grupo">
       <path d="M1170,485 L1295,385 L1430,330 M1170,485 L1340,515 L1490,565 M1170,485 L1145,340 L1085,220 M1170,485 L1225,640 L1315,770 M1170,485 L990,520 L835,560" />
       <path d="M1110,430 L1245,425 L1260,555 L1120,570 Z" class="grieta-fina" />
     </g>
 
-    <!-- Etapa 3: Tercer impacto (fracturas profundas hacia los bordes) -->
     <g *ngIf="etapaGrieta >= 3" class="grieta-grupo">
       <path d="M950,535 L740,510 L420,460 L140,390 M950,535 L1170,485 L1540,410 L1820,290 M950,535 L915,245 L880,40 M950,535 L1005,830 L1080,1040 M950,535 L680,790 L380,990 M950,535 L1280,760 L1650,980" />
       <path d="M840,420 L1075,405 L1120,640 L830,665 Z" class="grieta-fina" />
@@ -121,7 +116,6 @@
     </g>
   </svg>
 
-  <!-- Etapa 4: Rotura total de pantalla en el 4.º golpe -->
   <img
     *ngIf="etapaGrieta >= 4"
     src="/vidrio-roto.png"
@@ -130,7 +124,6 @@
     [class.desvanecer-vidrio]="faseIntro === 'retrocediendo'"
   >
 
-  <!-- Destello de impacto en cada golpe -->
   <div
     class="intro-flash"
     [ngClass]="'flash-' + impactoActual"

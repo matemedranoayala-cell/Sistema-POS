@@ -19,8 +19,22 @@ class AlumnoController(BaseCleanController):
 
     def post(self, request):
         datos = request.data.copy() if hasattr(request.data, 'copy') else dict(request.data)
+        dni = str(datos.get('dni', '')).strip()
+        if not dni:
+            return Response(
+                {'error': 'El CI es obligatorio.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        if Alumno.objects.filter(dni__iexact=dni).exists():
+            return Response(
+                {'error': f'Ya existe un alumno registrado con el CI {dni}.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
         plan_raw = datos.get('plan_id') or datos.get('plan')
         plan_id_val = int(plan_raw) if plan_raw and str(plan_raw).isdigit() else 1
+        datos['dni'] = dni
         datos['plan_id'] = plan_id_val
         datos['clases_restantes'] = CLASES_POR_PLAN.get(plan_id_val, 8)
         request._full_data = datos

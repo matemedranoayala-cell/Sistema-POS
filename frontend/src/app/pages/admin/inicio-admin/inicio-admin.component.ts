@@ -4,6 +4,7 @@ import { BarraSuperiorAdminComponent } from '../componentes/barra-superior-admin
 import { TarjetaMetricaComponent } from '../componentes/tarjeta-metrica/tarjeta-metrica.component';
 import { UsuariosActivosComponent } from '../componentes/usuarios-activos/usuarios-activos.component';
 import { LogsPaginadosComponent } from '../componentes/logs-paginados/logs-paginados.component';
+import { TarjetaBackupComponent } from '../componentes/tarjeta-backup/tarjeta-backup.component';
 import { ModalCrearUsuarioComponent } from '../componentes/modal-crear-usuario/modal-crear-usuario.component';
 import { ModalExportarComponent } from '../componentes/modal-exportar/modal-exportar.component';
 import { ModalGraficosComponent } from '../componentes/modal-graficos/modal-graficos.component';
@@ -21,6 +22,7 @@ import { ReporteEquipoService } from '../../../services/reporte-equipo.service';
     TarjetaMetricaComponent,
     UsuariosActivosComponent,
     LogsPaginadosComponent,
+    TarjetaBackupComponent,
     ModalCrearUsuarioComponent,
     ModalExportarComponent,
     ModalGraficosComponent,

@@ -122,8 +122,9 @@ export class ModalNuevoAlumnoComponent {
         this.guardar.emit(respuesta);
         this.cerrar.emit();
       },
-      error: () => {
-        this.toastr.error('No se pudo guardar el alumno en el servidor.', 'Error de Conexion');
+      error: (err) => {
+        const msg = err?.error?.error || 'No se pudo guardar el alumno en el servidor.';
+        this.toastr.error(msg, 'CI Duplicado o Error');
       }
     });
   }

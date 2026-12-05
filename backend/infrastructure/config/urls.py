@@ -13,6 +13,12 @@ from adapters.controllers.operaciones_controllers import (
     VentaController, DetalleVentaController, ReporteEquipoController,
     CierreCajaController, RegistroClaseController, BitacoraController
 )
+from adapters.controllers.backup_controller import (
+    BackupController,
+    iniciar_programador_backup_mensual,
+)
+
+iniciar_programador_backup_mensual()
 
 urlpatterns = [
     path('api/login/', LoginController.as_view(), name='login'),
@@ -38,4 +44,5 @@ urlpatterns = [
     path('api/ventas/producto/', VenderProductoController.as_view(), name='vender_producto'),
     path('api/ventas/carrito/', VenderCarritoController.as_view(), name='vender_carrito'),
     path('api/productos/<int:pk>/stock/', AjustarStockController.as_view(), name='ajustar_stock'),
+    path('api/backup/', BackupController.as_view(), name='backup_global'),
 ]
