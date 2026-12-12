@@ -17,6 +17,7 @@ from adapters.controllers.backup_controller import (
     BackupController,
     iniciar_programador_backup_mensual,
 )
+from adapters.controllers.mantenimiento_controller import ResolverReporteEquipoController
 
 iniciar_programador_backup_mensual()
 
@@ -38,6 +39,7 @@ urlpatterns = [
     path('api/ventas/<int:pk>/marcar-pagada/', MarcarVentaPagadaController.as_view(), name='marcar_venta_pagada'),
     path('api/detalle-ventas/', DetalleVentaController.as_view(), name='detalle_ventas'),
     path('api/reportes-equipo/', ReporteEquipoController.as_view(), name='reportes_equipo'),
+    path('api/reportes-equipo/resolver/', ResolverReporteEquipoController.as_view(), name='resolver_reporte_equipo'),
     path('api/cierre-caja/', CierreCajaController.as_view(), name='cierre_caja'),
     path('api/registro-clases/', RegistroClaseController.as_view(), name='registro_clases'),
     path('api/bitacora/', BitacoraController.as_view(), name='bitacora'),

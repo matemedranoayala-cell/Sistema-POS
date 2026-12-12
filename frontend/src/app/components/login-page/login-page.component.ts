@@ -266,15 +266,23 @@ export class LoginPageComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   async iniciarSesion(): Promise<void> {
-    if (!this.usuario || !this.contrasena) {
+    const correo = this.usuario.trim();
+    const regexCorreoCom = /^[^\s@]+@[^\s@]+\.com$/i;
+
+    if (!correo || !this.contrasena) {
       this.mensajeError = 'Por favor, completa ambos campos.';
+      return;
+    }
+
+    if (!regexCorreoCom.test(correo)) {
+      this.mensajeError = 'Ingresa un correo válido con "@" y ".com".';
       return;
     }
 
     this.cargando = true;
     this.mensajeError = '';
 
-    const response = await this.authService.login(this.usuario, this.contrasena);
+    const response = await this.authService.login(correo, this.contrasena);
 
     if (response.success) {
       const rol = response.rol?.trim().toLowerCase();

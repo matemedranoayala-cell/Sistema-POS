@@ -35,7 +35,7 @@
 
     <div class="grid-contenido">
       <div class="col-logs">
-        <app-logs-paginados></app-logs-paginados>
+        <app-logs-paginados (reporteResuelto)="cargarMetricas()"></app-logs-paginados>
       </div>
       <div class="col-usuarios">
         <app-usuarios-activos (abrirGestion)="abrirGestionUsuarios()"></app-usuarios-activos>
